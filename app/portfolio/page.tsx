@@ -68,18 +68,7 @@ const leadership = [
 		dates: "2020 – 2023",
 		note: "Mentored aspiring designers on portfolio development and career growth.",
 	},
-	{
-		title: "Mentorship",
-		org: "The Motley Fool",
-		dates: "2016 – 2019",
-		note: "Mentored 20+ developers, with 40% advancing to senior roles.",
-	},
-	{
-		title: "Executive Leadership Development Program",
-		org: "The Motley Fool",
-		dates: "2008 – 2010",
-		note: "Fellowship focused on leadership, strategy, finance, marketing, HR, and technology.",
-	},
+
 ];
 
 const recognitionQuotes = [
