@@ -5,7 +5,7 @@ import { FaEnvelope } from "react-icons/fa";
 const Footer: React.FC = () => {
   return (
 		<footer className="mt-16 bg-gray-600 text-white py-8 flex flex-col">
-			<div className="container flex-grow max-w-screen-xl pr-[5%] pl-[20%]  md:pl-[25%] lg:w-auto mx-auto transition-all duration-300 text-center items-center ">
+			<div className="flex-grow w-full max-w-screen-xl mx-auto pr-4 pl-24 sm:pr-6 sm:pl-28 md:pr-[5%] md:pl-56 lg:pl-60 transition-all duration-300 text-center items-center ">
 				<h2 className="text-lg tracking-[.25em] uppercase font-semibold  mb-2">
 					Let's Connect
 				</h2>
