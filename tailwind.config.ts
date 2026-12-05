@@ -11,8 +11,17 @@ const config: Config = {
 	theme: {
 		extend: {
 			colors: {
-				background: "#F5F7FB", // Light mode background
-				foreground: "#2d333b", // Dark mode background
+				// ─── Site palette: warm grey on grey ───────────────────────
+				// ground = page, surface = raised card, line = 1px rules,
+				// ink = text, muted = secondary text, accent = the one dot of color
+				background: "#ECECEA", // Light mode page (alias of ground)
+				foreground: "#161618", // Dark mode page (alias of ground-dark)
+				ground: { DEFAULT: "#ECECEA", dark: "#161618" },
+				surface: { DEFAULT: "#F5F5F4", dark: "#1F1F22" },
+				line: { DEFAULT: "#D4D4D1", dark: "#2E2E32" },
+				ink: { DEFAULT: "#1A1A1C", dark: "#EDEDEB" },
+				muted: { DEFAULT: "#55555A", dark: "#A1A1A6" },
+				accent: "#E0582E",
 				link: "#2B6CB0", // Blue
 				lightlink: "#3182CE", // Light blue
 
@@ -51,7 +60,8 @@ const config: Config = {
 				lemongrass: "#84CC16", // Lemongrass Green
 			},
 			fontFamily: {
-				sans: ["var(--font-nunito-sans)", "sans-serif"],
+				sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+				mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
 				nunito: ["var(--font-nunito-sans)", "sans-serif"],
 				oswald: ["var(--font-oswald)", "sans-serif"],
 				bodoni: ["var(--font-bodoni)", "serif"],
@@ -65,6 +75,9 @@ const config: Config = {
 					"Georgia",
 					"serif",
 				],
+			},
+			maxWidth: {
+				site: "1200px",
 			},
 			transitionTimingFunction: {
 				// Site-wide motion easing — ease-out-quart. Used on every

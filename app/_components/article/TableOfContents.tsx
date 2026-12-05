@@ -135,7 +135,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ items, mode }) => {
   /* ── Desktop: sticky right-rail nav ── */
   return (
     <nav
-      className="sticky top-8 self-start"
+      className="sticky top-24 self-start"
       aria-label="Article contents"
     >
       <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">

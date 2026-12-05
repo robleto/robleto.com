@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Nunito_Sans, Oswald, Libre_Bodoni, Source_Serif_4 } from "next/font/google";
-import SideNav from "./_components/layout/sidebar/SideNav";
+import { Inter, JetBrains_Mono, Nunito_Sans, Oswald, Libre_Bodoni, Source_Serif_4 } from "next/font/google";
+import TopNav from "./_components/layout/chrome/TopNav";
 import Footer from "./_components/layout/chrome/Footer";
 import ErrorBoundary from "./_components/common/ErrorBoundary";
 import { ThemeProvider } from "next-themes";
@@ -9,6 +9,24 @@ import "./_style/globals.css";
 import GoogleAnalytics from "./GoogleAnalytics";
 
 // Self-hosted via next/font — eliminates render-blocking @import
+
+// Site sans: UI, headings and body everywhere except long-form article text.
+const inter = Inter({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	display: "swap",
+	variable: "--font-inter",
+});
+
+// Small labels, metadata, dates.
+const jetbrainsMono = JetBrains_Mono({
+	subsets: ["latin"],
+	weight: ["400", "500"],
+	display: "swap",
+	variable: "--font-jetbrains-mono",
+});
+
+// Previous site sans, kept for the few components that name font-nunito.
 // 800 added for the article title's extrabold weight; 400/600/700 are the body/UI workhorses.
 const nunitoSans = Nunito_Sans({
 	subsets: ["latin"],
@@ -59,16 +77,16 @@ export default function RootLayout({
 		<html
 			lang="en"
 			suppressHydrationWarning
-			className={`${nunitoSans.variable} ${oswald.variable} ${libreBodoni.variable} ${sourceSerif.variable}`}
+			className={`${inter.variable} ${jetbrainsMono.variable} ${nunitoSans.variable} ${oswald.variable} ${libreBodoni.variable} ${sourceSerif.variable}`}
 		>
 			<head></head>
-			<body className="font-sans overflow-x-hidden antialiased bg-background dark:bg-dark_background">
+			<body className="font-sans overflow-x-hidden antialiased bg-ground text-ink dark:bg-ground-dark dark:text-ink-dark">
 				<GoogleAnalytics />
 				<ThemeProvider attribute="class" defaultTheme="system">
 					<ErrorBoundary>
 						<div className="flex flex-col min-h-screen">
-							<SideNav />
-							<main className="site-main flex-grow w-full max-w-screen-xl mx-auto pr-4 pl-24 sm:pr-6 sm:pl-28 md:pr-[5%] md:pl-56 lg:pl-60 transition-all duration-300 dark:text-white">
+							<TopNav />
+							<main className="site-main flex-grow w-full max-w-site mx-auto px-5 md:px-8 dark:text-white">
 								<ErrorBoundary>
 									{children}
 								</ErrorBoundary>
