@@ -9,19 +9,7 @@ import GroupTitle from "@/app/_components/views/common/GroupTitle";
 import ProfileHero from "@/app/_components/views/common/ProfileHero";
 import SocialLinks from "@/app/_components/views/common/SocialLinks";
 import type { PostItem } from "@/types";
-
-// Case study slugs in preferred display order
-const selectedCaseStudySlugs = [
-	"brand-governance-system",
-	"rebranding",
-	"levels-project",
-	"summer-of-tmfc",
-	"ai-email",
-	"hat-press-bar",
-	"brand-video",
-	"webinar-rebuild",
-	"design-team",
-];
+import { selectedCaseStudySlugs } from "@/lib/caseStudyOrder";
 
 // Experience, leadership, and recognition quotes (from résumé and public recommendations)
 const experience = [
