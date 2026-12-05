@@ -1,4 +1,5 @@
 import { Client } from "@notionhq/client"; // Import the Notion client
+import { queryDatabase } from "../lib/notionDatabaseQuery";
 import fs from "fs";
 import path from "path";
 import https from "https";
@@ -25,8 +26,7 @@ async function getAllTravelImages() {
 			results: any[];
 			has_more: boolean;
 			next_cursor: string | null;
-		} = await notion.databases.query({
-			database_id: databaseId,
+		} = await queryDatabase(notion, databaseId, {
 			start_cursor: nextCursor || undefined, // Pagination cursor
 		});
 		results = results.concat(response.results);

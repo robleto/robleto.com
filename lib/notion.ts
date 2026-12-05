@@ -1,4 +1,5 @@
 import { Client } from "@notionhq/client";
+import { queryDatabase } from "./notionDatabaseQuery";
 import { BlockObjectResponse, PageObjectResponse, PartialBlockObjectResponse } from "@notionhq/client/build/src/api-endpoints"; // Import block types
 
 // Initialize the Notion client with the API key and extended timeout
@@ -15,8 +16,7 @@ export const getDatabaseEntries = async (databaseId: string): Promise<PageObject
 		let nextCursor: string | undefined = undefined;
 
 		while (hasMore) {
-			const response = await notion.databases.query({
-				database_id: databaseId,
+			const response = await queryDatabase(notion, databaseId, {
 				start_cursor: nextCursor ?? undefined,
 			});
 
@@ -99,9 +99,7 @@ export const getBlockChildren = async (
 // Fetch case studies from a Notion database
 export const getCaseStudies = async (databaseId: string): Promise<PageObjectResponse[]> => {
 	try {
-		const response = await notion.databases.query({
-			database_id: databaseId,
-		});
+		const response = await queryDatabase(notion, databaseId);
 
 		return response.results.filter(
 			(result): result is PageObjectResponse => 'properties' in result

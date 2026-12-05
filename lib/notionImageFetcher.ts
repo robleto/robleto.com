@@ -1,4 +1,5 @@
 const { Client } = require("@notionhq/client");
+const { queryDatabase } = require("./notionDatabaseQuery");
 const {
 	PageObjectResponse,
 } = require("@notionhq/client/build/src/api-endpoints");
@@ -10,9 +11,7 @@ async function getLibraryImages() {
 	if (!databaseId) {
 		throw new Error("NOTION_LIBRARY_DB_ID is not defined");
 	}
-	const response = await notion.databases.query({
-		database_id: databaseId,
-	});
+	const response = await queryDatabase(notion, databaseId);
 
 	const imageUrls = response.results
 		.filter(

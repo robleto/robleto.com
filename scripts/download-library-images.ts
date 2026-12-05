@@ -1,4 +1,5 @@
 import { Client } from "@notionhq/client";
+import { queryDatabase } from "../lib/notionDatabaseQuery";
 import fs from "fs";
 import path from "path";
 import https from "https";
@@ -16,7 +17,7 @@ const notion = new Client({ auth: process.env.NOTION_API_KEY });
 async function getLibraryImages() {
 	console.log("Fetching images from Notion...");
 	const databaseId = process.env.NOTION_LIBRARY_DB_ID!;
-	const response = await notion.databases.query({ database_id: databaseId });
+	const response = await queryDatabase(notion, databaseId);
 	console.log("Received response from Notion.");
 
 	return response.results
