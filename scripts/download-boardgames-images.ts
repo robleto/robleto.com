@@ -1,4 +1,5 @@
 import { Client } from "@notionhq/client";
+import { queryDatabase } from "../lib/notionDatabaseQuery";
 import fs from "fs";
 import path from "path";
 import https from "https";
@@ -20,9 +21,8 @@ async function getAllPages(databaseId: string) {
 	let startCursor = undefined;
 
 	while (hasMore) {
-		const response = await notion.databases.query({
-			database_id: databaseId,
-			start_cursor: startCursor ?? undefined,
+		const response = await queryDatabase(notion, databaseId, {
+				start_cursor: startCursor ?? undefined,
 		});
 
 		results = results.concat(response.results);

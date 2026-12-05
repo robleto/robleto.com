@@ -1,6 +1,7 @@
 // /app/api/download-images/route.ts
 import { NextResponse } from "next/server";
 import { Client } from "@notionhq/client";
+import { queryDatabase } from "../../lib/notionDatabaseQuery";
 import fs from "fs";
 import path from "path";
 import https from "https";
@@ -12,9 +13,7 @@ async function getLibraryImages() {
 	if (!databaseId) {
 		throw new Error("NOTION_LIBRARY_DB_ID is not defined");
 	}
-	const response = await notion.databases.query({
-		database_id: databaseId,
-	});
+	const response = await queryDatabase(notion, databaseId);
 	return response.results.map(
 		(entry: any) => entry.properties.Image.files[0].file.url
 	);
