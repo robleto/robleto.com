@@ -38,7 +38,11 @@ export default async function ResourcesPage() {
 
 	return (
 		<div>
-			<PageHeader title="Resources" icon="resources" pageContent={pageContent} />
+			<PageHeader
+				title="Resources"
+				crumbs={[{ label: "Projects", href: "/projects" }, { label: "Resources" }]}
+				pageContent={pageContent}
+			/>
 
 			{sections.map((section) => {
 				const sectionItems = items
@@ -49,9 +53,9 @@ export default async function ResourcesPage() {
 					<div key={section}>
 						<GroupTitle variant="left" as="h2" title={section} />
 						{sectionItems.length === 0 ? (
-							<p className="text-base text-gray-700 dark:text-gray-300">Coming soon.</p>
+							<p className="text-base text-muted dark:text-muted-dark">Coming soon.</p>
 						) : (
-							<ul className="divide-y divide-gray-200 dark:divide-gray-700">
+							<ul className="divide-y divide-line border-y border-line dark:divide-line-dark dark:border-line-dark">
 								{sectionItems.map((item) => (
 									<li key={item.id} className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 py-5">
 										<div className="min-w-0 md:max-w-[60ch]">
@@ -59,12 +63,12 @@ export default async function ResourcesPage() {
 												href={item.url}
 												target="_blank"
 												rel="noopener noreferrer"
-												className="font-semibold text-link dark:text-lightlink hover:underline underline-offset-4"
+												className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink dark:text-ink-dark"
 											>
 												{item.title}
 											</a>
 											{item.description && (
-												<p className="mt-1 text-base leading-relaxed text-gray-700 dark:text-gray-300">
+												<p className="mt-1 text-base leading-relaxed text-muted dark:text-muted-dark">
 													{item.description}
 												</p>
 											)}
@@ -73,7 +77,7 @@ export default async function ResourcesPage() {
 											<img
 												src={getImageSrc(item)!}
 												alt=""
-												className="order-first md:order-none shrink-0 w-full h-40 md:w-36 md:h-24 md:ml-auto object-cover rounded-md"
+												className="order-first md:order-none shrink-0 w-full h-40 md:w-36 md:h-24 md:ml-auto object-cover rounded-md border border-line dark:border-line-dark"
 											/>
 										)}
 									</li>

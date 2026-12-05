@@ -82,12 +82,12 @@ export default async function ArtPage() {
 						{items.length > 0 ? (
 							<ArtCardRow items={items} folder={collection.folder} />
 						) : (
-							<p className="text-sm text-gray-500 dark:text-gray-400">Coming soon.</p>
+							<p className="text-sm text-muted dark:text-muted-dark">Coming soon.</p>
 						)}
-						<p className="mt-4 text-sm">
+						<p className="mt-5 text-sm">
 							<Link
 								href={collection.href}
-								className="font-semibold text-link dark:text-lightlink hover:underline underline-offset-4"
+								className="font-medium text-ink transition-colors duration-200 hover:text-accent dark:text-ink-dark"
 							>
 								See all {collection.title} &rarr;
 							</Link>

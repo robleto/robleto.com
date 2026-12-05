@@ -14,7 +14,11 @@ export default async function ProjectsPage() {
 
 	return (
 		<div>
-			<PageHeader title="Projects" icon="projects" pageContent={pageContent} />
+			<PageHeader
+				title="Side projects"
+				crumbs={[{ label: "Projects" }, { label: "Side projects" }]}
+				pageContent={pageContent}
+			/>
 
 			{/* Regular Gallery */}
 			<Gallery

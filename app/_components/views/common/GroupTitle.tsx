@@ -3,8 +3,9 @@ import React from "react";
 type GroupTitleProps = {
 	title: string;
 	subtitle?: string;
-	/** "centered" (default): horizontal rules + centered caps — for featured/primary sections.
-	 *  "left": minimal left-aligned label — for secondary/supplementary sections. */
+	/** "centered" (default): primary section heading, larger.
+	 *  "left": secondary/supplementary section heading.
+	 *  Both are left-aligned in the current look; the name is kept for call sites. */
 	variant?: "centered" | "left";
 	/** Semantic heading level depends on the page's heading hierarchy. */
 	as?: "h2" | "h3";
@@ -16,36 +17,20 @@ const GroupTitle: React.FC<GroupTitleProps> = ({
 	variant = "centered",
 	as: Heading = "h3",
 }) => {
-	if (variant === "left") {
-		return (
-			<div className="mb-4 mt-10">
-				<Heading className="text-xs tracking-[.25em] uppercase font-semibold text-gray-600 dark:text-gray-300">
-					{title}
-				</Heading>
-				{subtitle && (
-					<p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-						{subtitle}
-					</p>
-				)}
-			</div>
-		);
-	}
-
+	const primary = variant === "centered";
 	return (
-		<section className="relative my-8">
-			<div className="flex items-center justify-center">
-				<span className="flex-grow h-px bg-gray-300 dark:bg-gray-700"></span>
-				<Heading className="px-4 text-lg tracking-[.25em] uppercase font-semibold text-gray-500 dark:text-gray-200">
-					{title}
-				</Heading>
-				<span className="flex-grow h-px bg-gray-300 dark:bg-gray-700"></span>
-			</div>
+		<div className={primary ? "mb-8 mt-16" : "mb-6 mt-14"}>
+			<Heading
+				className={`font-semibold tracking-[-0.02em] text-ink dark:text-ink-dark ${
+					primary ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"
+				}`}
+			>
+				{title}
+			</Heading>
 			{subtitle && (
-				<p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-1 italic">
-					{subtitle}
-				</p>
+				<p className="mt-1.5 text-[15px] text-muted dark:text-muted-dark">{subtitle}</p>
 			)}
-		</section>
+		</div>
 	);
 };
 

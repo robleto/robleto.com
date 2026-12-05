@@ -31,8 +31,8 @@ const ArtCardRow: React.FC<ArtCardRowProps> = ({ items, folder = "" }) => (
 				const isExternal = /^https?:\/\//i.test(href);
 
 				const card = (
-					<article className="rounded-xl overflow-hidden bg-white dark:bg-gray-800 shadow-lg border border-gray-100 dark:border-gray-700">
-						<div className="relative aspect-[4/3] w-full bg-gray-200 dark:bg-gray-700">
+					<article className="overflow-hidden rounded-md border border-line bg-surface transition-colors duration-200 group-hover:border-muted/40 dark:border-line-dark dark:bg-surface-dark">
+						<div className="relative aspect-[4/3] w-full bg-line dark:bg-line-dark">
 							{src && (
 								<Image
 									src={src}
@@ -41,12 +41,12 @@ const ArtCardRow: React.FC<ArtCardRowProps> = ({ items, folder = "" }) => (
 									sizes="(max-width: 640px) 208px, 256px"
 									quality={70}
 									loading="lazy"
-									className="object-cover"
+									className="motion-card-media object-cover"
 								/>
 							)}
 						</div>
 						<div className="p-3">
-							<h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 line-clamp-2">
+							<h3 className="line-clamp-2 text-sm font-semibold text-ink dark:text-ink-dark">
 								{item.title || "Untitled"}
 							</h3>
 						</div>
