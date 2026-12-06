@@ -21,7 +21,7 @@ interface RevealProps {
  * .reveal rules. Reduced-motion users see the in state immediately.
  *
  * Use this for sections that should fade up as they enter the viewport.
- * For finer-grained per-row reveals (like WritingList article rows),
+ * For finer-grained per-row reveals (like a list of article rows),
  * GSAP ScrollTrigger continues to handle those — both read the same
  * motion tokens.
  */
