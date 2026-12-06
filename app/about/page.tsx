@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import GroupTitle from "@/app/_components/views/common/GroupTitle";
-import SocialLinks from "@/app/_components/views/common/SocialLinks";
+import PageIntro from "@/app/_components/layout/page/PageIntro";
+import { Section, PillLink } from "@/app/_components/views/common/Section";
 
 // About is written for someone deciding whether to hire, book, or partner:
 // positioning, proof, what to ask for, then the personal note. Copy lives here
@@ -68,173 +68,129 @@ const topics: Topic[] = [
 ];
 
 const linkClass =
-	"font-semibold text-link dark:text-lightlink hover:underline underline-offset-4";
+	"text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink";
 
 export default function AboutPage() {
 	return (
 		<div>
-			{/* Page header -- same pattern as PageHeader on Projects, with static copy */}
-			<div className="flex flex-col z-10 lg:w-auto align-left justify-center relative mx-auto py-25 transition-all duration-300 min-h-[25rem]">
-				<h1 className="text-xl relative md:text-2xl font-medium uppercase tracking-[.25rem] text-gray-800 dark:text-gray-200 flex items-center">
-					<img
-						src="/_icons/about.svg"
-						alt=""
-						className="h-10 w-10 svg-icon mr-2"
-					/>
-					About Greg
-				</h1>
-				<section className="relative font-medium text-md md:text-lg mx-auto mt-0 md:pr-[30%] leading-5 md:leading-6 text-gray-800 dark:text-gray-200">
-					<p className="my-4">
-						Creative leader across brand, marketing &amp; product at Motley Fool
-						Asset Management. 20 years in investing and asset
-						management.
-					</p>
-				</section>
-			</div>
-
-			{/* What I do */}
-			<section
-				aria-label="What I do"
-				className="md:pr-[20%] space-y-4 text-base leading-relaxed text-gray-700 dark:text-gray-300"
+			<PageIntro
+				title="About"
+				action={
+					<div className="flex flex-wrap gap-3">
+						<a
+							href="mailto:hello@robleto.com"
+							className="inline-flex h-11 items-center rounded-full bg-pill px-5 text-[15px] font-medium text-pill-ink transition-opacity duration-200 hover:opacity-85"
+						>
+							Email hello@robleto.com
+						</a>
+						<PillLink href="/portfolio/resume-greg-robleto.pdf" className="h-11 px-5 text-[15px]">
+							Download résumé
+						</PillLink>
+					</div>
+				}
 			>
 				<p>
+					Creative leader across brand, marketing and product at Motley Fool
+					Asset Management. Twenty years in investing and asset management.
+				</p>
+			</PageIntro>
+
+			{/* What I do: the thesis as a statement, the argument in grey */}
+			<section aria-label="What I do" className="max-w-3xl">
+				<p className="text-[26px] leading-[1.3] tracking-[-0.02em] text-ink md:text-[32px] md:leading-[1.25]">
 					I think the most important design work now happens before
 					anything gets made.
 				</p>
-				<p>
-					AI can produce the artifact, and increasingly the system
-					behind it. What it can&rsquo;t do is decide what a brand
-					stands for, what it will and won&rsquo;t say, and where the
-					edges are. In regulated finance that was always the job.
-					Review just made it visible.
-				</p>
-				<p>
-					So that is where I spend my time: setting the boundaries that
-					let designers, contractors, agencies, and AI tools move fast
-					and still ship one brand.
-				</p>
-				<p>
-					I also still build. I code components, ship apps, and
-					prototype the AI workflows I later bring to the team. The{" "}
-					<Link href="/projects" className={linkClass}>
-						side projects
-					</Link>{" "}
-					on this site are where that practice happens.
-				</p>
-			</section>
-
-			{/* Proof */}
-			<GroupTitle title="Selected Proof" as="h2" />
-			<ul className="mb-12 divide-y divide-gray-100 dark:divide-gray-800">
-				{proofPoints.map((item) => (
-					<li
-						key={item.text}
-						className="grid grid-cols-[3.5rem_1fr] gap-4 py-3 text-base text-gray-800 dark:text-gray-200"
-					>
-						<span className="text-xs uppercase tracking-[.2em] font-semibold text-gray-500 dark:text-gray-400 pt-1">
-							{item.year}
-						</span>
-						<span>
-							{item.text}
-							{item.href && (
-								<>
-									{" "}
-									<Link href={item.href} className={`${linkClass} text-sm`}>
-										{item.linkText} &rarr;
-									</Link>
-								</>
-							)}
-						</span>
-					</li>
-				))}
-			</ul>
-
-			{/* Speaking and advising */}
-			<GroupTitle
-				title="Speaking & Advising"
-				subtitle="Three subjects I can speak on or help a team work through."
-				as="h2"
-			/>
-			<ul className="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-				{topics.map((topic) => (
-					<li
-						key={topic.title}
-						className="rounded-xl border border-gray-200 dark:border-gray-700 p-5"
-					>
-						<h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-							{topic.title}
-						</h3>
-						<p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-							{topic.text}
-						</p>
-						{topic.href && (
-							<Link
-								href={topic.href}
-								className={`${linkClass} mt-3 inline-block text-sm`}
-							>
-								Read the essay &rarr;
-							</Link>
-						)}
-					</li>
-				))}
-			</ul>
-			<p className="mb-12 md:pr-[20%] text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-				I&rsquo;ve taught design courses through 2U, mentored designers at
-				the University of Delaware, and advised a software CEO on design
-				systems.
-			</p>
-
-			{/* How I got here */}
-			<GroupTitle title="How I Got Here" as="h2" />
-			<div className="mb-12 md:pr-[20%] space-y-4 text-base leading-relaxed text-gray-700 dark:text-gray-300">
-				<p>
-					I&rsquo;ve performed at Walt Disney World, designed
-					Wawa&rsquo;s website early in my career, co-founded the
-					Delaware Shakespeare Festival, and spent twenty years at The
-					Motley Fool. It looks like four careers. It is one: an
-					audience, a script somebody else has to approve, and a show
-					that still has to be good.
-				</p>
-				<p>
-					Outside work I&rsquo;m a husband and a dad, I run Creative
-					Madness, a studio and shop for my illustrations, and I make
-					CSS art out of a single div, for reasons I can&rsquo;t fully
-					defend.
-				</p>
-			</div>
-
-			{/* Closing CTA */}
-			<section
-				aria-label="Get in touch"
-				className="mt-16 mb-12 rounded-xl border border-gray-200 dark:border-gray-700 px-6 py-8 text-center"
-			>
-				<h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-					Hiring, booking a talk, or working through a brand problem?
-					Let&rsquo;s talk.
-				</h2>
-				<div className="mt-5 flex flex-wrap justify-center gap-3">
-					<a
-						href="mailto:hello@robleto.com"
-						className="inline-flex items-center rounded-full bg-gray-900 dark:bg-gray-100 px-5 py-2 text-sm font-semibold text-white dark:text-gray-900 hover:opacity-90 transition-opacity"
-					>
-						Email hello@robleto.com
-					</a>
-					<a
-						href="/portfolio/resume-greg-robleto.pdf"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="inline-flex items-center rounded-full border border-gray-300 dark:border-gray-600 px-5 py-2 text-sm font-semibold text-gray-800 dark:text-gray-200 hover:border-gray-500 dark:hover:border-gray-400 transition-colors"
-					>
-						Download résumé (PDF)
-					</a>
+				<div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
+					<p>
+						AI can produce the artifact, and increasingly the system
+						behind it. What it can&rsquo;t do is decide what a brand
+						stands for, what it will and won&rsquo;t say, and where the
+						edges are. In regulated finance that was always the job.
+						Review just made it visible.
+					</p>
+					<p>
+						So that is where I spend my time: setting the boundaries that
+						let designers, contractors, agencies, and AI tools move fast
+						and still ship one brand.
+					</p>
+					<p>
+						I also still build. I code components, ship apps, and
+						prototype the AI workflows I later bring to the team. The{" "}
+						<Link href="/projects" className={linkClass}>
+							side projects
+						</Link>{" "}
+						on this site are where that practice happens.
+					</p>
 				</div>
-				<SocialLinks
-					only={["LinkedIn", "GitHub", "Dribbble", "CodePen", "Medium"]}
-					center
-					iconClassName="!text-xl"
-					className="mt-6"
-				/>
 			</section>
+
+			<Section id="proof-heading" lead="Selected proof." follow="What the last six years produced.">
+				<ul className="rounded-lg bg-tile px-2 py-2">
+					{proofPoints.map((item, index) => (
+						<li
+							key={item.text}
+							className={`grid grid-cols-[3.5rem_1fr] items-baseline gap-4 px-5 py-5 md:grid-cols-[5rem_1fr_auto] md:gap-8 ${
+								index > 0 ? "border-t border-line" : ""
+							}`}
+						>
+							<span className="text-sm text-muted">{item.year}</span>
+							<span className="text-[17px] leading-relaxed text-ink">{item.text}</span>
+							{item.href && (
+								<span className="col-start-2 md:col-start-auto">
+									<PillLink href={item.href} tone="tile" className="h-9">
+										{item.linkText}
+									</PillLink>
+								</span>
+							)}
+						</li>
+					))}
+				</ul>
+			</Section>
+
+			<Section
+				id="speaking-heading"
+				lead="Speaking and advising."
+				follow="Three subjects I can speak on or help a team work through."
+			>
+				<ul className="grid gap-2 md:grid-cols-3">
+					{topics.map((topic) => (
+						<li key={topic.title} className="flex flex-col rounded-lg bg-tile p-7">
+							<h3 className="text-[19px] leading-snug tracking-[-0.01em] text-ink">{topic.title}</h3>
+							<p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{topic.text}</p>
+							{topic.href && (
+								<PillLink href={topic.href} tone="tile" className="mt-7 self-start">
+									Read the essay
+								</PillLink>
+							)}
+						</li>
+					))}
+				</ul>
+				<p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-muted">
+					I&rsquo;ve taught design courses through 2U, mentored designers at
+					the University of Delaware, and advised a software CEO on design
+					systems.
+				</p>
+			</Section>
+
+			<Section id="story-heading" lead="How I got here." follow="Four careers that turned out to be one.">
+				<div className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted">
+					<p>
+						I&rsquo;ve performed at Walt Disney World, designed
+						Wawa&rsquo;s website early in my career, co-founded the
+						Delaware Shakespeare Festival, and spent twenty years at The
+						Motley Fool. It looks like four careers. It is one: an
+						audience, a script somebody else has to approve, and a show
+						that still has to be good.
+					</p>
+					<p>
+						Outside work I&rsquo;m a husband and a dad, I run Creative
+						Madness, a studio and shop for my illustrations, and I make
+						CSS art out of a single div, for reasons I can&rsquo;t fully
+						defend.
+					</p>
+				</div>
+			</Section>
 		</div>
 	);
 }

@@ -1,14 +1,12 @@
 import React from "react";
 import { HybridContentFetcher } from "@/lib/hybridContentFetcher";
 import { fetchNotionData } from "@/lib/notionContentFetcher";
-import WritingList from "@/app/_components/views/home/WritingList";
 import ProjectCardRow from "@/app/_components/views/common/ProjectCardRow";
 import { getFeaturedApps, getFeaturedSites } from "@/lib/featuredProjects";
-import CaseStudyList from "@/app/_components/views/home/CaseStudyList";
-import GroupTitle from "@/app/_components/views/common/GroupTitle";
-import ProfileHero from "@/app/_components/views/common/ProfileHero";
-import SocialLinks from "@/app/_components/views/common/SocialLinks";
-import type { PostItem } from "@/types";
+import PageIntro from "@/app/_components/layout/page/PageIntro";
+import { Section, PillLink } from "@/app/_components/views/common/Section";
+import { CaseStudyTiles, PostRows } from "@/app/_components/views/home/HomeSections";
+import type { PortfolioItem, PostItem } from "@/types";
 import { selectedCaseStudySlugs } from "@/lib/caseStudyOrder";
 
 // Experience, leadership, and recognition quotes (from résumé and public recommendations)
@@ -187,171 +185,146 @@ export default async function PortfolioPage() {
 		...combined.filter((item: any) => item.slug === "galacticweather"),
 	];
 
+	const [leadCaseStudy, ...otherCaseStudies] = selectedCaseStudies as PortfolioItem[];
+
 	return (
 		<div>
-			<ProfileHero
-				blurb={
-					<>
-						Brand and creative leader with 20 years in investing and asset
-						management. I build the positioning, identity systems, and
-						AI-enabled production that keep a brand consistent at scale.
-					</>
-				}
-				subline="Creative leader across brand, marketing and product at Motley Fool Asset Management."
-				showContact={false}
-			/>
-
-			{/* Selected Case Studies */}
-			{selectedCaseStudies.length > 0 && (
-				<>
-					<GroupTitle
-						title="Selected Work"
-						subtitle="Case studies in brand architecture, governance, and growth in regulated finance."
-					/>
-					<CaseStudyList items={selectedCaseStudies as any[]} />
-				</>
-			)}
-
-			{/* How I Think — hand-picked posts */}
-			{signalItems.length > 0 && (
-				<>
-					<GroupTitle
-						title="How I Think"
-						subtitle="Perspectives on trust, brand governance, and design in the age of AI."
-					/>
-					<WritingList items={signalItems} />
-				</>
-			)}
-
-			{/* Experience & Leadership */}
-			<GroupTitle title="Experience" />
-			<ul className="md:px-[10%] mb-12 divide-y divide-gray-200 dark:divide-gray-700">
-				{experience.map((job) => (
-					<li key={job.title + job.org} className="py-5">
-						<p className="font-semibold text-gray-900 dark:text-gray-100">{job.title}</p>
-						<p className="text-sm text-gray-500 dark:text-gray-400">
-							{job.org} · {job.dates}
-						</p>
-						{job.roles && (
-							<ul className="mt-2 space-y-1 text-sm text-gray-600 dark:text-gray-300">
-								{job.roles.map((role) => (
-									<li key={role}>{role}</li>
-								))}
-							</ul>
-						)}
-					</li>
-				))}
-			</ul>
-
-			<GroupTitle title="Leadership" />
-			<ul className="md:px-[10%] mb-12 divide-y divide-gray-200 dark:divide-gray-700">
-				{leadership.map((item) => (
-					<li key={item.title} className="py-5">
-						<p className="font-semibold text-gray-900 dark:text-gray-100">{item.title}</p>
-						<p className="text-sm text-gray-500 dark:text-gray-400">
-							{item.org} · {item.dates}
-						</p>
-						<p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{item.note}</p>
-					</li>
-				))}
-			</ul>
-
-			{/* Recognition */}
-			<GroupTitle title="Recognition" />
-			<div className="mb-12 -mx-6 px-6 md:mx-0 md:px-[10%] overflow-x-auto snap-x snap-mandatory">
-				<ul className="flex gap-4 pb-2">
-					{recognitionQuotes.map((item) => (
-						<li
-							key={item.quote}
-							className="snap-start shrink-0 w-72 md:w-80 flex"
+			<PageIntro
+				title="Portfolio"
+				action={
+					<div className="flex flex-wrap gap-3">
+						<a
+							href="/portfolio/resume-greg-robleto.pdf"
+							className="inline-flex h-11 items-center rounded-full bg-pill px-5 text-[15px] font-medium text-pill-ink transition-opacity duration-200 hover:opacity-85"
 						>
-							<figure className="flex flex-col justify-between w-full rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-								<blockquote className="text-base font-medium leading-6 text-gray-900 dark:text-gray-100">
+							Download résumé
+						</a>
+						<PillLink href="mailto:hello@robleto.com" className="h-11 px-5 text-[15px]">
+							Email hello@robleto.com
+						</PillLink>
+					</div>
+				}
+			>
+				<p>
+					Brand and creative leader with 20 years in investing and asset
+					management. I build the positioning, identity systems and
+					AI-enabled production that keep a brand consistent at scale.
+				</p>
+			</PageIntro>
+
+			{/* Case studies: the lead one wide, the rest in two columns */}
+			{leadCaseStudy && (
+				<section aria-labelledby="case-studies-heading">
+					<h2 id="case-studies-heading" className="sr-only">
+						Case studies
+					</h2>
+					<CaseStudyTiles items={[leadCaseStudy]} showSummary columns={1} />
+					{otherCaseStudies.length > 0 && (
+						<div className="mt-2">
+							<CaseStudyTiles items={otherCaseStudies} showSummary columns={2} />
+						</div>
+					)}
+				</section>
+			)}
+
+			{signalItems.length > 0 && (
+				<Section
+					id="thinking-heading"
+					lead="How I think."
+					follow="Trust, brand governance and design in the age of AI."
+					action={{ href: "/posts", label: "All writing" }}
+				>
+					<PostRows items={signalItems} />
+				</Section>
+			)}
+
+			<Section id="experience-heading" lead="Experience." follow="Twenty years across brand, product and teaching.">
+				<ul className="rounded-lg bg-tile px-2 py-2">
+					{experience.map((job, index) => (
+						<li
+							key={job.title + job.org}
+							className={`grid gap-2 px-5 py-6 md:grid-cols-[1fr_auto] md:gap-10 ${index > 0 ? "border-t border-line" : ""}`}
+						>
+							<div>
+								<h3 className="text-[17px] text-ink">{job.title}</h3>
+								<p className="mt-1 text-[15px] text-muted">{job.org}</p>
+								{job.roles && (
+									<ul className="mt-4 space-y-1.5 text-[15px] text-muted">
+										{job.roles.map((role) => (
+											<li key={role}>{role}</li>
+										))}
+									</ul>
+								)}
+							</div>
+							<p className="text-sm text-muted md:text-right">{job.dates}</p>
+						</li>
+					))}
+				</ul>
+			</Section>
+
+			<Section id="leadership-heading" lead="Leadership." follow="Boards, founding and mentoring outside the day job.">
+				<ul className="grid gap-2 md:grid-cols-3">
+					{leadership.map((item) => (
+						<li key={item.title} className="flex flex-col rounded-lg bg-tile p-7">
+							<h3 className="text-[17px] leading-snug text-ink">{item.title}</h3>
+							<p className="mt-1 text-[15px] text-muted">{item.org}</p>
+							<p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted">{item.note}</p>
+							<p className="mt-6 text-sm text-muted">{item.dates}</p>
+						</li>
+					))}
+				</ul>
+			</Section>
+
+			<Section id="recognition-heading" lead="In their words." follow="Notes from CEOs, peers and the people I’ve led.">
+				<ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+					{recognitionQuotes.map((item) => (
+						<li key={item.quote}>
+							<figure className="flex h-full flex-col justify-between rounded-lg bg-tile p-7">
+								<blockquote className="text-[19px] leading-[1.4] tracking-[-0.01em] text-ink">
 									&ldquo;{item.quote}&rdquo;
 								</blockquote>
-								<figcaption className="mt-4 text-xs text-gray-500 dark:text-gray-400">
-									{item.attribution}
-								</figcaption>
+								<figcaption className="mt-8 text-sm text-muted">{item.attribution}</figcaption>
 							</figure>
 						</li>
 					))}
 				</ul>
-			</div>
-			<div className="md:px-[10%] mb-12 space-y-6 text-center">
-				<div>
-					<p className="text-[10px] tracking-[.2em] uppercase font-semibold text-gray-400 dark:text-gray-500 mb-2">
-						Press &amp; Markets
-					</p>
-					<ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-						{pressRecognitions.map((name) => (
-							<li
-								key={name}
-								className="text-base font-semibold text-gray-800 dark:text-gray-200"
-							>
-								{name}
-							</li>
-						))}
-					</ul>
-				</div>
-				<div>
-					<p className="text-[10px] tracking-[.2em] uppercase font-semibold text-gray-400 dark:text-gray-500 mb-2">
-						Design Community
-					</p>
-					<ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-						{communityRecognitions.map((name) => (
-							<li
-								key={name}
-								className="text-sm text-gray-500 dark:text-gray-400"
-							>
-								{name}
-							</li>
-						))}
-					</ul>
-				</div>
-			</div>
+			</Section>
 
-			{/* Featured work — one horizontal-scroll row */}
+			<Section id="press-heading" lead="Featured in." follow="Business press, and the design community.">
+				<div className="grid gap-2 md:grid-cols-2">
+					<div className="rounded-lg bg-tile p-7">
+						<h3 className="text-[15px] text-muted">Press and markets</h3>
+						<ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+							{pressRecognitions.map((name) => (
+								<li key={name} className="text-[17px] text-ink">
+									{name}
+								</li>
+							))}
+						</ul>
+					</div>
+					<div className="rounded-lg bg-tile p-7">
+						<h3 className="text-[15px] text-muted">Design community</h3>
+						<ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5">
+							{communityRecognitions.map((name) => (
+								<li key={name} className="text-[15px] text-ink/80">
+									{name}
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</Section>
+
 			{featuredRow.length > 0 && (
-				<>
-					<GroupTitle
-						title="Side Projects"
-						subtitle="Products and sites I design, build, and ship end to end."
-					/>
+				<Section
+					id="side-projects-heading"
+					lead="Side projects."
+					follow="Products and sites I design, build and ship end to end."
+					action={{ href: "/projects", label: "All projects" }}
+				>
 					<ProjectCardRow items={featuredRow} />
-				</>
+				</Section>
 			)}
-
-			{/* Closing CTA */}
-			<section
-				aria-label="Get in touch"
-				className="mt-16 mb-12 rounded-xl border border-gray-200 dark:border-gray-700 px-6 py-8 text-center"
-			>
-				<h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-					Need a brand that stays consistent at scale? Let&rsquo;s talk.
-				</h2>
-				<div className="mt-5 flex flex-wrap justify-center gap-3">
-					<a
-						href="/portfolio/resume-greg-robleto.pdf"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="inline-flex items-center rounded-full bg-gray-900 dark:bg-gray-100 px-5 py-2 text-sm font-semibold text-white dark:text-gray-900 hover:opacity-90 transition-opacity"
-					>
-						Download résumé (PDF)
-					</a>
-					<a
-						href="mailto:hello@robleto.com"
-						className="inline-flex items-center rounded-full border border-gray-300 dark:border-gray-600 px-5 py-2 text-sm font-semibold text-gray-800 dark:text-gray-200 hover:border-gray-500 dark:hover:border-gray-400 transition-colors"
-					>
-						Email hello@robleto.com
-					</a>
-				</div>
-				<SocialLinks
-					only={["LinkedIn", "GitHub", "Dribbble", "CodePen", "Medium"]}
-					center
-					iconClassName="!text-xl"
-					className="mt-6"
-				/>
-			</section>
 		</div>
 	);
 }
