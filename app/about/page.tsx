@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import PageIntro from "@/app/_components/layout/page/PageIntro";
 import { Section, PillLink } from "@/app/_components/views/common/Section";
+import { proofPoints, topics } from "@/lib/profile";
 
 // About is written for someone deciding whether to hire, book, or partner:
 // positioning, proof, what to ask for, then the personal note. Copy lives here
@@ -12,60 +13,6 @@ export const generateMetadata = () => ({
 	description:
 		"Creative leader across brand, marketing and product at Motley Fool Asset Management. 20 years designing for investing and asset management.",
 });
-
-type Proof = { year: string; text: string; href?: string; linkText?: string };
-
-const proofPoints: Proof[] = [
-	{
-		year: "Now",
-		text: "Own the brand system at Motley Fool Asset Management, built so the compliant, on-brand choice is also the fastest one for in-house teams, contractors, and agencies.",
-		href: "/portfolio/brand-governance-system",
-		linkText: "Case study",
-	},
-	{
-		year: "2024",
-		text: "Designed the MFAM billboard that ran in Times Square.",
-	},
-	{
-		year: "2021",
-		text: "Led design and development of The Motley Fool's design system, a Storybook component library.",
-		href: "/portfolio/design-system",
-		linkText: "Case study",
-	},
-	{
-		year: "2021",
-		text: "First designer nominated to The Motley Fool Hall of Fame.",
-	},
-	{
-		year: "2020",
-		text: "Led the roll-out of The Motley Fool's enterprise-wide global rebrand.",
-		href: "/portfolio/rebranding",
-		linkText: "Case study",
-	},
-	{
-		year: "2020",
-		text: "Rebuilt the design function at The Motley Fool: process, philosophy, and a team of 10.",
-	},
-];
-
-type Topic = { title: string; text: string; href?: string };
-
-const topics: Topic[] = [
-	{
-		title: "Design before the prompt",
-		text: "Where a designer's judgment goes once AI can produce both the artifacts and the systems.",
-		href: "/posts/building-the-boundaries-design-has-moved-to-before-the-prompt",
-	},
-	{
-		title: "Brand under compliance",
-		text: "Building trust and speed in regulated marketing, without treating review as the enemy.",
-		href: "/posts/designing-trust-in-financial-products",
-	},
-	{
-		title: "Design systems as governance",
-		text: "Getting in-house teams, contractors, and agencies to ship one brand.",
-	},
-];
 
 const linkClass =
 	"text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink";

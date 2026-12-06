@@ -13,7 +13,7 @@ import {
 	MoreWorkGrid,
 	WritingRows,
 } from "@/app/_components/views/home/HomeSections";
-import type { SearchEntry } from "@/app/_components/views/home/WorkSearch";
+import type { SearchEntry } from "@/app/_components/views/home/AskBox";
 import type { PortfolioItem, PostItem } from "@/types";
 
 // How many recent posts the Writing tile lists
@@ -21,7 +21,7 @@ const WRITING_COUNT = 4;
 
 /*
  * Home is the scannable portfolio:
- *   Hero (search) → Case study → Tools → Case study → Capabilities →
+ *   Hero (ask) → Case study → Tools → Case study → Capabilities →
  *   Case study → More work → Writing   (footer carries the closing CTA)
  */
 export default async function HomePage() {

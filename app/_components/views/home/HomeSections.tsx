@@ -21,7 +21,7 @@ import {
 } from "react-icons/lu";
 import { MetalMonogram } from "@/app/_components/brand/Metal";
 import { TwoLineHeading, Section } from "@/app/_components/views/common/Section";
-import WorkSearch, { type SearchEntry } from "./WorkSearch";
+import AskBox, { type SearchEntry } from "./AskBox";
 import type { PortfolioItem, PostItem } from "@/types";
 
 /*
@@ -35,7 +35,12 @@ const RESUME_HREF = "/portfolio/resume-greg-robleto.pdf";
 
 // ─── Hero ────────────────────────────────────────────────────────────────
 
-const SUGGESTIONS = ["Brand governance", "Rebrand", "AI", "Design team"];
+const SUGGESTIONS = [
+	"What do you do at MFAM?",
+	"How do you use AI in design?",
+	"Walk me through the rebrand",
+	"How do you lead a design team?",
+];
 
 export function HomeHero({ searchEntries }: { searchEntries: SearchEntry[] }) {
 	return (
@@ -57,7 +62,7 @@ export function HomeHero({ searchEntries }: { searchEntries: SearchEntry[] }) {
 			</p>
 
 			<div className="mt-10 w-full">
-				<WorkSearch entries={searchEntries} suggestions={SUGGESTIONS} />
+				<AskBox entries={searchEntries} suggestions={SUGGESTIONS} />
 			</div>
 
 			<div className="mt-10 flex flex-col items-center gap-3">
