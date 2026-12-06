@@ -8,19 +8,13 @@ type ArtHeaderProps = {
 	children: React.ReactNode;
 };
 
-// Art pages sit under Projects / Art; the landing page itself is the end of the trail.
+// Art pages sit in the Projects section; collections link back to /art.
 const ArtHeader: React.FC<ArtHeaderProps> = ({ title, children }) => {
-	const crumbs: Crumb[] =
-		title === "Art"
-			? [{ label: "Projects", href: "/projects" }, { label: "Art" }]
-			: [
-					{ label: "Projects", href: "/projects" },
-					{ label: "Art", href: "/art" },
-					{ label: title },
-			  ];
+	// Sub-collections link back to the Art landing page
+	const crumbs: Crumb[] | undefined = title === "Art" ? undefined : [{ label: "Art", href: "/art" }];
 
 	return (
-		<PageIntro title={title} crumbs={crumbs}>
+		<PageIntro title={title} crumbs={crumbs} section="projects">
 			{children}
 		</PageIntro>
 	);

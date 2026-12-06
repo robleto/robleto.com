@@ -18,18 +18,22 @@ const GroupTitle: React.FC<GroupTitleProps> = ({
 	as: Heading = "h3",
 }) => {
 	const primary = variant === "centered";
+	// Two-line heading: title in ink, subtitle in grey, same size and weight.
 	return (
-		<div className={primary ? "mb-8 mt-16" : "mb-6 mt-14"}>
+		<div className={primary ? "mb-10 mt-24" : "mb-8 mt-16"}>
 			<Heading
-				className={`font-semibold tracking-[-0.02em] text-ink dark:text-ink-dark ${
-					primary ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"
+				className={`font-normal tracking-[-0.02em] text-ink text-balance ${
+					primary ? "text-2xl leading-[1.2] md:text-[28px]" : "text-xl leading-[1.25] md:text-2xl"
 				}`}
 			>
 				{title}
+				{subtitle && (
+					<>
+						<br />
+						<span className="text-muted">{subtitle}</span>
+					</>
+				)}
 			</Heading>
-			{subtitle && (
-				<p className="mt-1.5 text-[15px] text-muted dark:text-muted-dark">{subtitle}</p>
-			)}
 		</div>
 	);
 };

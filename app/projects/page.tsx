@@ -16,7 +16,7 @@ export default async function ProjectsPage() {
 		<div>
 			<PageHeader
 				title="Side projects"
-				crumbs={[{ label: "Projects" }, { label: "Side projects" }]}
+				section="projects"
 				pageContent={pageContent}
 			/>
 

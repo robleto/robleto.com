@@ -5,25 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeCycleButton from "./ThemeCycleButton";
 
-type NavItem = {
-	label: string;
-	href: string;
-	/** Path prefixes that light this item up */
-	match: string[];
-};
+type NavItem = { label: string; href: string; match: string[] };
 
 const NAV_ITEMS: NavItem[] = [
 	{ label: "Portfolio", href: "/portfolio", match: ["/portfolio", "/case-studies"] },
 	{ label: "Projects", href: "/projects", match: ["/projects", "/art", "/resources"] },
 	{ label: "Writing", href: "/posts", match: ["/posts"] },
 	{ label: "About", href: "/about", match: ["/about"] },
-];
-
-// Secondary tabs shown under the bar inside the Projects section
-const PROJECT_TABS: NavItem[] = [
-	{ label: "Side projects", href: "/projects", match: ["/projects"] },
-	{ label: "Art", href: "/art", match: ["/art"] },
-	{ label: "Resources", href: "/resources", match: ["/resources"] },
 ];
 
 const RESUME_HREF = "/portfolio/resume-greg-robleto.pdf";
@@ -35,33 +23,20 @@ export default function TopNav() {
 	const pathname = usePathname() ?? "/";
 	const [menuOpen, setMenuOpen] = useState(false);
 
-	// Close the mobile menu whenever the route changes
-	useEffect(() => {
-		setMenuOpen(false);
-	}, [pathname]);
-
-	const inProjects = isMatch(pathname, NAV_ITEMS[1].match);
+	useEffect(() => setMenuOpen(false), [pathname]);
 
 	return (
-		<header className="sticky top-0 z-50 border-b border-line bg-ground/90 backdrop-blur dark:border-line-dark dark:bg-ground-dark/90">
+		<header className="sticky top-0 z-50 bg-ground/80 backdrop-blur-xl backdrop-saturate-150">
 			<nav
 				aria-label="Main"
-				className="mx-auto flex h-16 max-w-site items-center justify-between gap-6 px-5 md:px-8"
+				className="mx-auto grid h-16 max-w-site grid-cols-[1fr_auto] items-center gap-6 px-5 md:grid-cols-[1fr_auto_1fr] md:px-8"
 			>
-				<Link
-					href="/"
-					className="flex items-center gap-2.5 text-[15px] font-semibold text-ink dark:text-ink-dark"
-				>
-					<img
-						src="/_brand/gr-logo.svg"
-						alt=""
-						aria-hidden="true"
-						className="h-6 w-6 dark:invert"
-					/>
+				<Link href="/" className="flex items-center gap-2.5 justify-self-start text-[15px] font-medium text-ink">
+					<img src="/_brand/gr-logo.svg" alt="" aria-hidden="true" className="h-6 w-6 dark:invert" />
 					Greg Robleto
 				</Link>
 
-				<ul className="hidden items-center gap-7 text-sm md:flex">
+				<ul className="hidden items-center gap-8 text-sm font-medium md:flex">
 					{NAV_ITEMS.map((item) => {
 						const active = isMatch(pathname, item.match);
 						return (
@@ -69,10 +44,8 @@ export default function TopNav() {
 								<Link
 									href={item.href}
 									aria-current={active ? "page" : undefined}
-									className={`py-2 transition-colors duration-200 ${
-										active
-											? "font-medium text-ink dark:text-ink-dark"
-											: "text-muted hover:text-ink dark:text-muted-dark dark:hover:text-ink-dark"
+									className={`transition-colors duration-200 ${
+										active ? "text-ink" : "text-ink/50 hover:text-ink"
 									}`}
 								>
 									{item.label}
@@ -82,11 +55,11 @@ export default function TopNav() {
 					})}
 				</ul>
 
-				<div className="flex items-center gap-2">
+				<div className="flex items-center gap-3 justify-self-end">
 					<ThemeCycleButton />
 					<a
 						href={RESUME_HREF}
-						className="hidden rounded-[3px] border border-ink px-3.5 py-2 text-[13px] font-medium text-ink transition-colors duration-200 hover:bg-ink hover:text-ground sm:inline-block dark:border-ink-dark dark:text-ink-dark dark:hover:bg-ink-dark dark:hover:text-ground-dark"
+						className="hidden h-9 items-center rounded-full bg-pill px-4 text-sm font-medium text-pill-ink transition-opacity duration-200 hover:opacity-85 sm:inline-flex"
 					>
 						Résumé
 					</a>
@@ -96,20 +69,13 @@ export default function TopNav() {
 						aria-expanded={menuOpen}
 						aria-controls="mobile-menu"
 						aria-label={menuOpen ? "Close menu" : "Open menu"}
-						className="flex h-11 w-11 items-center justify-center rounded text-ink md:hidden dark:text-ink-dark"
+						className="flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden"
 					>
-						<svg
-							className="h-5 w-5"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-							strokeWidth={1.75}
-							aria-hidden="true"
-						>
+						<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} aria-hidden="true">
 							{menuOpen ? (
 								<path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
 							) : (
-								<path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
+								<path strokeLinecap="round" d="M4 9h16M4 15h16" />
 							)}
 						</svg>
 					</button>
@@ -117,22 +83,17 @@ export default function TopNav() {
 			</nav>
 
 			{menuOpen && (
-				<div
-					id="mobile-menu"
-					className="border-t border-line px-5 pb-5 md:hidden dark:border-line-dark"
-				>
-					<ul className="flex flex-col">
+				<div id="mobile-menu" className="px-5 pb-6 md:hidden">
+					<ul className="flex flex-col gap-1 rounded-xl bg-tile p-2">
 						{NAV_ITEMS.map((item) => {
 							const active = isMatch(pathname, item.match);
 							return (
-								<li key={item.href} className="border-b border-line dark:border-line-dark">
+								<li key={item.href}>
 									<Link
 										href={item.href}
 										aria-current={active ? "page" : undefined}
-										className={`block py-3.5 text-base ${
-											active
-												? "font-medium text-ink dark:text-ink-dark"
-												: "text-muted dark:text-muted-dark"
+										className={`block rounded-lg px-4 py-3 text-base ${
+											active ? "bg-tile-hover text-ink" : "text-ink/60"
 										}`}
 									>
 										{item.label}
@@ -143,38 +104,10 @@ export default function TopNav() {
 					</ul>
 					<a
 						href={RESUME_HREF}
-						className="mt-4 inline-block rounded-[3px] bg-ink px-4 py-3 text-sm font-medium text-ground dark:bg-ink-dark dark:text-ground-dark"
+						className="mt-3 flex h-11 items-center justify-center rounded-full bg-pill text-sm font-medium text-pill-ink"
 					>
 						Download résumé
 					</a>
-				</div>
-			)}
-
-			{inProjects && (
-				<div className="border-t border-line dark:border-line-dark">
-					<ul
-						aria-label="Projects sections"
-						className="mx-auto flex max-w-site gap-1 overflow-x-auto px-5 md:px-8"
-					>
-						{PROJECT_TABS.map((tab) => {
-							const active = isMatch(pathname, tab.match);
-							return (
-								<li key={tab.href}>
-									<Link
-										href={tab.href}
-										aria-current={active ? "page" : undefined}
-										className={`-mb-px block whitespace-nowrap border-b-2 px-3 py-3 text-sm transition-colors duration-200 ${
-											active
-												? "border-ink font-medium text-ink dark:border-ink-dark dark:text-ink-dark"
-												: "border-transparent text-muted hover:text-ink dark:text-muted-dark dark:hover:text-ink-dark"
-										}`}
-									>
-										{tab.label}
-									</Link>
-								</li>
-							);
-						})}
-					</ul>
 				</div>
 			)}
 		</header>

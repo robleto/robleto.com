@@ -135,7 +135,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 		setImageError(true);
 	};
 
-	const titleClass = `text-[15px] font-semibold text-ink dark:text-ink-dark${
+	const titleClass = `text-base font-medium text-ink${
 		isPostsCard ? " leading-tight line-clamp-3 md:line-clamp-2" : ""
 	}`;
 	const optimizedCardSizes =
@@ -145,7 +145,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 		<div ref={cardRef} className="relative group">
 			{/* Ensure white background in both layouts */}
 			<div
-				className={`flex flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors duration-200 group-hover:border-muted/40 dark:border-line-dark dark:bg-surface-dark ${
+				className={`flex h-full flex-col overflow-hidden rounded-lg bg-tile p-2 transition-colors duration-200 group-hover:bg-tile-hover ${
 					enableTwoColumnLayout ? layoutClass : ""
 				}`}
 			>
@@ -153,8 +153,8 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 			<div
 				className={`${
 					enableTwoColumnLayout ? "md:w-2/3" : "w-full"
-				} flex items-center justify-center overflow-hidden ${
-					imageError ? "bg-line dark:bg-line-dark" : "bg-transparent"
+				} flex items-center justify-center overflow-hidden rounded-md ${
+					imageError ? "bg-ground" : "bg-ground"
 				} relative`}
 				style={{ minHeight, height: minHeight }}
 			>
@@ -208,7 +208,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 					)
 				) : (
 					<div
-						className="flex items-center justify-center w-full h-full bg-line dark:bg-line-dark"
+						className="flex items-center justify-center w-full h-full bg-ground"
 						aria-hidden="true"
 					>
 						<FaImage className="text-3xl text-muted/50" />
@@ -217,7 +217,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 				{/* Category pill overlay — posts cards only */}
 				{isPostsCard && category && (
 					<div className="absolute top-2 left-2 z-10 pointer-events-none">
-						<span className="bg-black/50 backdrop-blur-sm text-white text-[11px] font-medium leading-none px-2.5 py-1 rounded-full border border-white/20">
+						<span className="bg-black/45 backdrop-blur-md text-white text-xs leading-none px-2.5 py-1.5 rounded-full">
 							{category}
 						</span>
 					</div>
@@ -228,8 +228,8 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 			<div
 				className={`${
 					enableTwoColumnLayout
-						? "md:w-1/3 p-5 flex flex-col justify-center"
-						: "p-5"
+						? "md:w-1/3 px-4 py-5 flex flex-col justify-center"
+						: "px-3 pb-3 pt-4"
 				} w-full`}
 			>
 				{/* Check for external URL first, then internal slug */}
@@ -239,7 +239,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 							href={resolvedUrl}
 							target={isExternalUrl || isDomainLikeUrl ? "_blank" : undefined}
 							rel={isExternalUrl || isDomainLikeUrl ? "noopener noreferrer" : undefined}
-							className="hover:underline"
+							className="hover:underline decoration-ink/30 underline-offset-4"
 						>
 							{item[titleKey] || "Untitled"}
 						</a>
@@ -248,7 +248,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 					<h3 className={titleClass}>
 						<a
 							href={`/${pageKey}/${item[slugKey]}`}
-							className="hover:underline"
+							className="hover:underline decoration-ink/30 underline-offset-4"
 						>
 							{item[titleKey] || "Untitled"}
 						</a>
@@ -262,13 +262,13 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 				{isPostsCard && formattedDate && item[pubDateKey] && (
 					<time
 						dateTime={new Date(item[pubDateKey]).toISOString().slice(0, 10)}
-						className="mt-1 block font-mono text-xs text-muted dark:text-muted-dark"
+						className="mt-1 block text-sm text-muted"
 					>
 						{formattedDate}
 					</time>
 				)}
 				{item[descriptionKey] && (
-					<p className="mt-1.5 text-sm leading-relaxed text-muted dark:text-muted-dark">
+					<p className="mt-1.5 text-[15px] leading-relaxed text-muted">
 						{item[descriptionKey]}
 					</p>
 				)}
@@ -279,7 +279,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 					</div>
 				)}
 				{item[cityStateKey] && (
-					<p className="mt-1 text-sm text-muted dark:text-muted-dark">
+					<p className="mt-1 text-sm text-muted">
 						{item[cityStateKey]}
 					</p>
 				)}
@@ -287,7 +287,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
 				{!isPostsCard && formattedDate && item[pubDateKey] && (
 					<time
 						dateTime={new Date(item[pubDateKey]).toISOString().slice(0, 10)}
-						className="mt-4 block font-mono text-xs text-muted dark:text-muted-dark"
+						className="mt-4 block text-sm text-muted"
 					>
 						{formattedDate}
 					</time>

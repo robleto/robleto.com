@@ -1,54 +1,51 @@
 import React from "react";
 import Link from "next/link";
+import ProjectsTabs from "./ProjectsTabs";
 
 export type Crumb = { label: string; href?: string };
 
 type PageIntroProps = {
 	title: string;
-	/** Small mono trail above the title, e.g. Projects / Art */
+	/** Parent pages, shown as a quiet back link above the title */
 	crumbs?: Crumb[];
+	/** Show the Projects segmented control above the title */
+	section?: "projects";
 	children?: React.ReactNode;
 	action?: React.ReactNode;
 };
 
 /**
- * Shared page opener: mono breadcrumb, large tight headline, short intro.
- * PageHeader (Notion-driven copy) and ArtHeader (copy in code) both render
- * through this so every section page opens the same way.
+ * Shared page opener: two-line heading (title in ink, intro in grey) at
+ * regular weight, the same pattern as the home page sections.
  */
-export default function PageIntro({ title, crumbs, children, action }: PageIntroProps) {
+export default function PageIntro({ title, crumbs, section, children, action }: PageIntroProps) {
+	// The nearest linked parent becomes a single back link
+	const parent = crumbs?.filter((crumb) => crumb.href).pop();
+
 	return (
-		<header className="mb-10 border-b border-line pb-12 pt-14 md:pb-14 md:pt-20 dark:border-line-dark">
-			{crumbs && crumbs.length > 0 && (
-				<nav aria-label="Breadcrumb">
-					<ol className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted dark:text-muted-dark">
-						{crumbs.map((crumb, i) => (
-							<li key={crumb.label} className="flex items-center gap-2">
-								{i > 0 && <span aria-hidden="true">/</span>}
-								{crumb.href ? (
-									<Link
-										href={crumb.href}
-										className="transition-colors duration-200 hover:text-ink dark:hover:text-ink-dark"
-									>
-										{crumb.label}
-									</Link>
-								) : (
-									<span>{crumb.label}</span>
-								)}
-							</li>
-						))}
-					</ol>
-				</nav>
+		<header className="mb-14 pt-14 md:mb-20 md:pt-20">
+			{section === "projects" && (
+				<div className="mb-12">
+					<ProjectsTabs />
+				</div>
 			)}
-			<h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink md:text-5xl dark:text-ink-dark">
+			{parent?.href && (
+				<Link
+					href={parent.href}
+					className="mb-4 inline-block text-[15px] text-muted transition-colors duration-200 hover:text-ink"
+				>
+					{parent.label}
+				</Link>
+			)}
+			<h1 className="text-[40px] font-normal leading-[1.08] tracking-[-0.025em] text-ink md:text-5xl">
 				{title}
 			</h1>
 			{children && (
-				<div className="mt-5 max-w-2xl text-lg leading-relaxed text-muted dark:text-muted-dark [&>p]:my-0 [&>p+p]:mt-3 [&_a]:font-medium [&_a]:text-ink [&_a]:underline [&_a]:decoration-line [&_a]:underline-offset-4 hover:[&_a]:decoration-ink dark:[&_a]:text-ink-dark">
+				<div className="mt-4 max-w-2xl text-xl leading-[1.45] tracking-[-0.01em] text-muted [&>div>p]:my-0 [&>p]:my-0 [&_a]:text-ink [&_a]:underline [&_a]:decoration-ink/25 [&_a]:underline-offset-4 hover:[&_a]:decoration-ink">
 					{children}
 				</div>
 			)}
-			{action && <div className="mt-7">{action}</div>}
+			{action && <div className="mt-8">{action}</div>}
 		</header>
 	);
 }

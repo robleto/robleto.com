@@ -10,17 +10,18 @@ import {
 	CaseStudyFeature,
 	ToolsBand,
 	SkillsGrid,
-	MoreWorkBand,
+	MoreWorkGrid,
 	WritingRows,
 } from "@/app/_components/views/home/HomeSections";
+import type { SearchEntry } from "@/app/_components/views/home/WorkSearch";
 import type { PortfolioItem, PostItem } from "@/types";
 
-// How many recent posts the Writing list shows
-const WRITING_COUNT = 3;
+// How many recent posts the Writing tile lists
+const WRITING_COUNT = 4;
 
 /*
- * Home is the scannable portfolio. Bands alternate in shape:
- *   Hero → Case study → Tools strip → Case study → Skills grid →
+ * Home is the scannable portfolio:
+ *   Hero (search) → Case study → Tools → Case study → Capabilities →
  *   Case study → More work → Writing   (footer carries the closing CTA)
  */
 export default async function HomePage() {
@@ -46,23 +47,38 @@ export default async function HomePage() {
 		.filter((item): item is PortfolioItem => Boolean(item));
 
 	const featured = caseStudies.slice(0, HOME_FEATURED_CASE_STUDIES);
-	const more = caseStudies
-		.slice(HOME_FEATURED_CASE_STUDIES)
-		.filter((item) => item.slug && item.title)
-		.map((item) => ({ slug: item.slug as string, title: item.title as string }));
+	const more = caseStudies.slice(HOME_FEATURED_CASE_STUDIES);
+	const posts = sortByPinnedAndDate(postItems, "pubdate");
 
-	const writing = sortByPinnedAndDate(postItems, "pubdate").slice(0, WRITING_COUNT);
+	const searchEntries: SearchEntry[] = [
+		...caseStudies
+			.filter((item) => item.slug && item.title)
+			.map((item) => ({
+				title: item.title as string,
+				summary: [item.subtitle, item.description, ...(item.tags ?? [])].filter(Boolean).join(" "),
+				href: `/portfolio/${item.slug}`,
+				kind: "Case study" as const,
+			})),
+		...posts
+			.filter((post) => post.slug && post.title)
+			.map((post) => ({
+				title: post.title as string,
+				summary: [post.description, post.series, ...(post.tags ?? [])].filter(Boolean).join(" "),
+				href: `/posts/${post.slug}`,
+				kind: "Writing" as const,
+			})),
+	];
 
-	// The non-case-study bands that sit between features, in order
+	// Bands that sit between the featured case studies, in order
 	const interludes = [<ToolsBand key="tools" />, <SkillsGrid key="skills" />];
 
 	return (
 		<div>
-			<HomeHero />
+			<HomeHero searchEntries={searchEntries} />
 
 			{featured.map((item, index) => (
 				<React.Fragment key={item.id}>
-					<CaseStudyFeature item={item} index={index} flip={index % 2 === 1} />
+					<CaseStudyFeature item={item} />
 					{interludes[index] ?? null}
 				</React.Fragment>
 			))}
@@ -70,8 +86,8 @@ export default async function HomePage() {
 			{/* If case studies fail to load, still show the capability bands */}
 			{featured.length === 0 && interludes}
 
-			<MoreWorkBand items={more} startAt={featured.length} />
-			<WritingRows items={writing} />
+			<MoreWorkGrid items={more} />
+			<WritingRows items={posts.slice(0, WRITING_COUNT)} />
 		</div>
 	);
 }

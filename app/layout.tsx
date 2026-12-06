@@ -1,7 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Nunito_Sans, Oswald, Libre_Bodoni, Source_Serif_4 } from "next/font/google";
+import { Inter, Nunito_Sans, Oswald, Libre_Bodoni, Source_Serif_4 } from "next/font/google";
 import TopNav from "./_components/layout/chrome/TopNav";
+import { MetalDefs } from "./_components/brand/Metal";
 import Footer from "./_components/layout/chrome/Footer";
 import ErrorBoundary from "./_components/common/ErrorBoundary";
 import { ThemeProvider } from "next-themes";
@@ -10,20 +11,13 @@ import GoogleAnalytics from "./GoogleAnalytics";
 
 // Self-hosted via next/font — eliminates render-blocking @import
 
-// Site sans: UI, headings and body everywhere except long-form article text.
+// Site sans. Variable with the optical-size axis, so large headings pick up
+// Inter's Display cut automatically (font-optical-sizing: auto).
 const inter = Inter({
 	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
 	display: "swap",
+	axes: ["opsz"],
 	variable: "--font-inter",
-});
-
-// Small labels, metadata, dates.
-const jetbrainsMono = JetBrains_Mono({
-	subsets: ["latin"],
-	weight: ["400", "500"],
-	display: "swap",
-	variable: "--font-jetbrains-mono",
 });
 
 // Previous site sans, kept for the few components that name font-nunito.
@@ -77,12 +71,13 @@ export default function RootLayout({
 		<html
 			lang="en"
 			suppressHydrationWarning
-			className={`${inter.variable} ${jetbrainsMono.variable} ${nunitoSans.variable} ${oswald.variable} ${libreBodoni.variable} ${sourceSerif.variable}`}
+			className={`${inter.variable} ${nunitoSans.variable} ${oswald.variable} ${libreBodoni.variable} ${sourceSerif.variable}`}
 		>
 			<head></head>
-			<body className="font-sans overflow-x-hidden antialiased bg-ground text-ink dark:bg-ground-dark dark:text-ink-dark">
+			<body className="font-sans overflow-x-hidden antialiased bg-ground text-ink">
 				<GoogleAnalytics />
-				<ThemeProvider attribute="class" defaultTheme="system">
+				<MetalDefs />
+				<ThemeProvider attribute="class" defaultTheme="system" disableTransitionOnChange>
 					<ErrorBoundary>
 						<div className="flex flex-col min-h-screen">
 							<TopNav />

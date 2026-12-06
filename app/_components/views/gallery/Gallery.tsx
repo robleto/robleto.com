@@ -77,7 +77,7 @@ const Gallery = <T extends BaseItem = BaseItem>({
 	return (
 		<div>
 			<div
-				className={`grid ${gridCols} ${smGridCols} ${mdGridCols} ${lgGridCols} gap-5`}
+				className={`grid ${gridCols} ${smGridCols} ${mdGridCols} ${lgGridCols} gap-2`}
 			>
 				{processedItems.map((item: T, index: number) => (
 					<div

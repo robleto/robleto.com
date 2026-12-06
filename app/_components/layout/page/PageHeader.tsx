@@ -9,21 +9,23 @@ interface PageHeaderProps {
 	/** Legacy: the old header showed a line icon. Kept so call sites compile. */
 	icon?: string;
 	crumbs?: Crumb[];
+	section?: "projects";
 	linkUrl?: string;
 	linkText?: string;
 	pageContent: any[];
 }
 
 // Page opener whose intro copy comes from the page's Notion blocks.
-const PageHeader: React.FC<PageHeaderProps> = ({ title, crumbs, linkUrl, linkText, pageContent }) => (
+const PageHeader: React.FC<PageHeaderProps> = ({ title, crumbs, section, linkUrl, linkText, pageContent }) => (
 	<PageIntro
 		title={title}
 		crumbs={crumbs}
+		section={section}
 		action={
 			linkUrl && linkText ? (
 				<a
 					href={linkUrl}
-					className="inline-block rounded border border-line px-5 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-ink dark:border-line-dark dark:text-ink-dark dark:hover:border-ink-dark"
+					className="inline-flex h-11 items-center rounded-full bg-tile px-5 text-[15px] text-ink transition-colors duration-200 hover:bg-tile-hover"
 				>
 					{linkText}
 				</a>

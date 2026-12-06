@@ -1,303 +1,290 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Reveal from "@/app/_components/motion/Reveal";
+import {
+	SiFigma,
+	SiClaude,
+	SiAdobecreativecloud,
+	SiNotion,
+	SiOpenai,
+	SiNextdotjs,
+	SiNetlify,
+	SiCanva,
+} from "react-icons/si";
+import {
+	LuLayers,
+	LuLayoutGrid,
+	LuShieldCheck,
+	LuSparkles,
+	LuClapperboard,
+	LuUsers,
+} from "react-icons/lu";
+import { MetalMonogram } from "@/app/_components/brand/Metal";
+import WorkSearch, { type SearchEntry } from "./WorkSearch";
 import type { PortfolioItem, PostItem } from "@/types";
 
 /*
- * Home page building blocks. Each band has a different shape (split,
- * strip, grid, list) so the page resets the eye every screen and stays
- * easy to scan.
+ * Home page sections. Pattern borrowed from pen.dev: every heading is two
+ * lines (statement in ink, follow-up in grey) at regular weight; one
+ * centered hero; wide image panels; quiet tiles. The brushed-metal
+ * monogram is the only ornament.
  */
 
 const RESUME_HREF = "/portfolio/resume-greg-robleto.pdf";
 
+// ─── Shared heading ──────────────────────────────────────────────────────
+
+export function TwoLineHeading({
+	lead,
+	follow,
+	as: Tag = "h2",
+	size = "md",
+	align = "left",
+}: {
+	lead: React.ReactNode;
+	follow?: React.ReactNode;
+	as?: "h1" | "h2" | "h3";
+	size?: "md" | "lg";
+	align?: "left" | "center";
+}) {
+	const sizeClass =
+		size === "lg"
+			? "text-[34px] leading-[1.1] sm:text-[44px] sm:leading-[1.08]"
+			: "text-2xl leading-[1.2] md:text-[28px] md:leading-[1.18]";
+	return (
+		<Tag
+			className={`font-normal tracking-[-0.02em] text-ink text-balance ${sizeClass} ${
+				align === "center" ? "text-center" : ""
+			}`}
+		>
+			{lead}
+			{follow && (
+				<>
+					<br />
+					<span className="text-muted">{follow}</span>
+				</>
+			)}
+		</Tag>
+	);
+}
+
 // ─── Hero ────────────────────────────────────────────────────────────────
 
-export function HomeHero() {
+const SUGGESTIONS = ["Brand governance", "Rebrand", "AI", "Design team"];
+
+export function HomeHero({ searchEntries }: { searchEntries: SearchEntry[] }) {
 	return (
-		<section
-			aria-label="Introduction"
-			className="border-b border-line pb-16 pt-16 md:pb-20 md:pt-24 dark:border-line-dark"
-		>
-			<div className="flex items-center gap-3">
-				<Image
-					src="/_brand/greg-ai.jpg"
-					alt="Greg Robleto"
-					width={40}
-					height={40}
-					className="rounded-full"
-					priority
+		<section aria-label="Introduction" className="flex flex-col items-center pb-8 pt-16 text-center md:pt-24">
+			<MetalMonogram size={76} />
+			<div className="mt-8 max-w-3xl">
+				<TwoLineHeading
+					as="h1"
+					size="lg"
+					align="center"
+					lead="I build brand systems that scale"
+					follow="for investing and asset management."
 				/>
-				<p className="flex items-center gap-2 font-mono text-xs text-muted dark:text-muted-dark">
-					<span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-					Creative leader · Rockville, MD
-				</p>
 			</div>
-
-			<h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-ink sm:text-5xl md:text-6xl dark:text-ink-dark">
-				Brand systems that hold up at scale.{" "}
-				<span className="text-muted/80 dark:text-muted-dark">
-					Built with AI in the workflow.
-				</span>
-			</h1>
-
-			<p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted dark:text-muted-dark">
-				Twenty years in investing and asset management. I lead brand,
-				marketing and product design at Motley Fool Asset Management,
-				building the positioning, identity systems, and AI-enabled
-				production that keep a brand consistent.
+			<p className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted">
+				Greg Robleto, head of brand, marketing and product design at Motley
+				Fool Asset Management. Twenty years of positioning, identity systems
+				and AI-enabled production.
 			</p>
 
-			<div className="mt-10 flex flex-wrap items-center gap-3">
+			<div className="mt-10 w-full">
+				<WorkSearch entries={searchEntries} suggestions={SUGGESTIONS} />
+			</div>
+
+			<div className="mt-10 flex flex-col items-center gap-3">
 				<a
 					href={RESUME_HREF}
-					className="rounded bg-ink px-5 py-3 text-sm font-medium text-ground transition-opacity duration-200 hover:opacity-85 dark:bg-ink-dark dark:text-ground-dark"
+					className="inline-flex h-12 items-center rounded-full bg-pill px-6 text-base font-medium text-pill-ink transition-opacity duration-200 hover:opacity-85"
 				>
 					Download résumé
 				</a>
-				<a
-					href="mailto:hello@robleto.com"
-					className="rounded border border-line px-5 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-ink dark:border-line-dark dark:text-ink-dark dark:hover:border-ink-dark"
-				>
-					Get in touch
+				<a href="mailto:hello@robleto.com" className="text-sm text-muted transition-colors duration-200 hover:text-ink">
+					or email hello@robleto.com
 				</a>
-				<span className="ml-1 font-mono text-xs text-muted dark:text-muted-dark">
-					hello@robleto.com
-				</span>
 			</div>
 		</section>
 	);
 }
 
-// ─── Case study: alternating split ───────────────────────────────────────
+// ─── Case study: heading + wide panel ────────────────────────────────────
 
-type CaseStudyFeatureProps = {
-	item: PortfolioItem;
-	index: number;
-	/** Put the image on the left */
-	flip?: boolean;
-};
+const caseStudyImage = (item: PortfolioItem) =>
+	item.slug ? `/portfolio/${item.slug}.png` : typeof item.image === "string" ? item.image.trim() : "";
 
-export function CaseStudyFeature({ item, index, flip = false }: CaseStudyFeatureProps) {
-	const slug = item.slug ?? "";
-	const href = slug ? `/portfolio/${slug}` : "/portfolio";
-	const imageSrc = slug
-		? `/portfolio/${slug}.png`
-		: typeof item.image === "string"
-		? item.image.trim()
-		: "";
-	const tags = Array.isArray(item.tags) ? item.tags.slice(0, 3) : [];
-	const number = String(index + 1).padStart(2, "0");
+export function CaseStudyFeature({ item }: { item: PortfolioItem }) {
+	const href = item.slug ? `/portfolio/${item.slug}` : "/portfolio";
+	const src = caseStudyImage(item);
 
 	return (
-		<Reveal
-			as="section"
-			className="border-b border-line py-16 md:py-20 dark:border-line-dark"
-		>
-			<Link
-				href={href}
-				aria-label={`Case study: ${item.title ?? "Untitled"}`}
-				className="group grid items-center gap-8 md:grid-cols-[1fr_1.35fr] md:gap-14"
-			>
-				<div className={`min-w-0 ${flip ? "md:order-2" : ""}`}>
-					<p className="font-mono text-xs text-muted dark:text-muted-dark">
-						{number} / Case study
-					</p>
-					<h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-ink md:text-4xl dark:text-ink-dark">
-						{item.title ?? "Untitled"}
-					</h2>
-					{item.subtitle && (
-						<p className="mt-4 text-base leading-relaxed text-muted dark:text-muted-dark">
-							{item.subtitle}
-						</p>
-					)}
-					{tags.length > 0 && (
-						<ul className="mt-5 flex flex-wrap gap-2" aria-label="Topics">
-							{tags.map((tag) => (
-								<li
-									key={tag}
-									className="rounded-[3px] border border-line px-2 py-1 font-mono text-[11px] text-muted dark:border-line-dark dark:text-muted-dark"
-								>
-									{tag}
-								</li>
-							))}
-						</ul>
-					)}
-					<span className="mt-7 inline-block border-b border-ink pb-0.5 text-sm font-medium text-ink transition-colors duration-200 group-hover:border-accent dark:border-ink-dark dark:text-ink-dark">
-						Read the case study →
+		<section className="mt-28 md:mt-36">
+			<Link href={href} className="group block">
+				<div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-12">
+					<div className="max-w-3xl">
+						<TwoLineHeading lead={item.title ?? "Untitled"} follow={item.subtitle} />
+					</div>
+					<span className="inline-flex h-10 shrink-0 items-center self-start rounded-full bg-tile px-4 text-sm text-ink transition-colors duration-200 group-hover:bg-tile-hover md:self-auto">
+						Read case study
 					</span>
 				</div>
-
-				<div
-					className={`relative aspect-[16/10] min-w-0 overflow-hidden rounded-md border border-line bg-surface dark:border-line-dark dark:bg-surface-dark ${
-						flip ? "md:order-1" : ""
-					}`}
-				>
-					{imageSrc && (
+				<div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-xl bg-tile">
+					{src && (
 						<Image
-							src={imageSrc}
+							src={src}
 							alt=""
 							fill
-							sizes="(max-width: 768px) 100vw, 640px"
-							quality={75}
-							className="motion-card-media object-cover"
+							sizes="(max-width: 1120px) 100vw, 1060px"
+							quality={80}
+							className="object-cover transition-transform duration-500 ease-motion group-hover:scale-[1.015]"
 						/>
 					)}
 				</div>
 			</Link>
-		</Reveal>
+		</section>
 	);
 }
 
-// ─── Tools: horizontal strip ─────────────────────────────────────────────
+// ─── Tools strip ─────────────────────────────────────────────────────────
 
-// Edit this list to match the tools actually in daily use.
+// Edit to match the tools actually in daily use.
 const TOOLS = [
-	"Figma",
-	"Claude",
-	"Adobe CC",
-	"Notion",
-	"Midjourney",
-	"Next.js",
-	"Netlify",
-	"Canva",
+	{ name: "Figma", Icon: SiFigma },
+	{ name: "Claude", Icon: SiClaude },
+	{ name: "Creative Cloud", Icon: SiAdobecreativecloud },
+	{ name: "ChatGPT", Icon: SiOpenai },
+	{ name: "Notion", Icon: SiNotion },
+	{ name: "Canva", Icon: SiCanva },
+	{ name: "Next.js", Icon: SiNextdotjs },
+	{ name: "Netlify", Icon: SiNetlify },
 ];
 
 export function ToolsBand() {
 	return (
-		<section
-			aria-label="Tools"
-			className="flex flex-col gap-5 border-b border-line py-9 md:flex-row md:items-center md:gap-12 dark:border-line-dark"
-		>
-			<h2 className="shrink-0 font-mono text-xs font-normal text-muted dark:text-muted-dark">
-				Daily tools
-			</h2>
-			<ul className="flex flex-1 flex-wrap gap-x-8 gap-y-3 text-base font-semibold text-ink/80 md:justify-between md:text-lg dark:text-ink-dark/80">
-				{TOOLS.map((tool) => (
-					<li key={tool}>{tool}</li>
+		<section className="mt-28 md:mt-36" aria-labelledby="tools-heading">
+			<div id="tools-heading">
+				<TwoLineHeading
+					lead="Designing with Claude, ChatGPT and the usual suspects."
+					follow="AI sits in the workflow, not on top of it."
+				/>
+			</div>
+			<ul className="mt-10 grid grid-cols-4 gap-y-8 md:grid-cols-8">
+				{TOOLS.map(({ name, Icon }) => (
+					<li key={name} className="flex flex-col items-center gap-3 text-center">
+						<Icon className="h-7 w-7 text-ink/70" aria-hidden="true" />
+						<span className="text-sm text-muted">{name}</span>
+					</li>
 				))}
 			</ul>
 		</section>
 	);
 }
 
-// ─── Skills: ruled grid ──────────────────────────────────────────────────
+// ─── Capabilities: lit tiles ─────────────────────────────────────────────
 
 const SKILLS = [
-	{ title: "Brand architecture", body: "Master brand, fund and product naming that scales." },
-	{ title: "Identity systems", body: "Type, color and layout rules built to be reused." },
-	{ title: "Brand governance", body: "Guardrails that make the compliant choice the easy one." },
-	{ title: "AI-enabled production", body: "Workflows that ship more without losing the brand." },
-	{ title: "Creative direction", body: "Campaigns, video and launch moments." },
-	{ title: "Product design", body: "Investor-facing tools and web experiences." },
-	{ title: "Team leadership", body: "Building and growing in-house design teams." },
-	{ title: "Teaching & mentoring", body: "Design faculty and long-time mentor." },
+	{ title: "Brand architecture", body: "Master brand, fund and product names that hold together as the line grows.", Icon: LuLayers },
+	{ title: "Identity systems", body: "Type, color and layout rules a team can reuse without asking.", Icon: LuLayoutGrid },
+	{ title: "Brand governance", body: "Guardrails that make the compliant choice the fast one.", Icon: LuShieldCheck },
+	{ title: "AI-enabled production", body: "Workflows that ship more work without losing the brand.", Icon: LuSparkles },
+	{ title: "Creative direction", body: "Campaigns, video and launch moments for a regulated audience.", Icon: LuClapperboard },
+	{ title: "Team leadership", body: "Hiring, growing and mentoring in-house designers.", Icon: LuUsers },
 ];
 
 export function SkillsGrid() {
 	return (
-		<Reveal as="section" className="border-b border-line py-16 md:py-20 dark:border-line-dark">
-			<div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-				<h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink md:text-3xl dark:text-ink-dark">
-					What I bring{" "}
-					<span className="font-medium text-muted dark:text-muted-dark">to a team</span>
-				</h2>
-				<span className="font-mono text-xs text-muted dark:text-muted-dark">
-					{SKILLS.length} capabilities
-				</span>
+		<section className="mt-28 md:mt-36" aria-labelledby="skills-heading">
+			<div id="skills-heading">
+				<TwoLineHeading lead="What I bring to a team." follow="Twenty years of brand, product and people." />
 			</div>
-			<ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4 dark:border-line-dark dark:bg-line-dark">
-				{SKILLS.map((skill) => (
-					<li key={skill.title} className="bg-surface p-6 dark:bg-surface-dark">
-						<h3 className="text-[15px] font-semibold text-ink dark:text-ink-dark">
-							{skill.title}
-						</h3>
-						<p className="mt-1.5 text-sm leading-relaxed text-muted dark:text-muted-dark">
-							{skill.body}
-						</p>
+			<ul className="mt-10 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+				{SKILLS.map(({ title, body, Icon }) => (
+					<li key={title} className="flex flex-col items-center rounded-lg bg-tile px-8 pb-9 pt-8 text-center">
+						<h3 className="text-base font-medium text-ink">{title}</h3>
+						<div className="metal-icon my-10 flex h-24 w-24 items-center justify-center rounded-full bg-[radial-gradient(closest-side,rgb(var(--ink)/0.06),transparent)]">
+							<Icon className="h-14 w-14" strokeWidth={1.25} aria-hidden="true" />
+						</div>
+						<p className="max-w-[30ch] text-[15px] leading-relaxed text-muted">{body}</p>
 					</li>
 				))}
 			</ul>
-		</Reveal>
+		</section>
 	);
 }
 
-// ─── More work: numbered link grid ───────────────────────────────────────
+// ─── More work: image tiles ──────────────────────────────────────────────
 
-type MoreWorkItem = { slug: string; title: string };
-
-export function MoreWorkBand({ items, startAt }: { items: MoreWorkItem[]; startAt: number }) {
+export function MoreWorkGrid({ items }: { items: PortfolioItem[] }) {
 	if (items.length === 0) return null;
 	return (
-		<Reveal as="section" className="border-b border-line py-14 md:py-16 dark:border-line-dark">
-			<div className="mb-6 flex items-baseline justify-between gap-4">
-				<h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink md:text-3xl dark:text-ink-dark">
-					More work
-				</h2>
+		<section className="mt-28 md:mt-36" aria-labelledby="more-work-heading">
+			<div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+				<div id="more-work-heading">
+					<TwoLineHeading lead="More work." follow="Campaigns, video, events and the team behind them." />
+				</div>
 				<Link
 					href="/portfolio"
-					className="text-sm font-medium text-ink hover:text-accent dark:text-ink-dark"
+					className="inline-flex h-10 items-center self-start rounded-full bg-tile px-4 text-sm text-ink transition-colors duration-200 hover:bg-tile-hover md:self-auto"
 				>
-					All work →
+					All case studies
 				</Link>
 			</div>
-			<ul className="grid gap-x-10 border-t border-line md:grid-cols-2 dark:border-line-dark">
-				{items.map((item, i) => (
-					<li key={item.slug} className="border-b border-line dark:border-line-dark">
-						<Link
-							href={`/portfolio/${item.slug}`}
-							className="group flex items-baseline gap-4 py-4"
-						>
-							<span className="shrink-0 font-mono text-xs text-muted dark:text-muted-dark">
-								{String(startAt + i + 1).padStart(2, "0")}
-							</span>
-							<span className="text-[15px] font-medium text-ink transition-colors duration-200 group-hover:text-muted dark:text-ink-dark dark:group-hover:text-muted-dark">
-								{item.title}
-							</span>
-						</Link>
-					</li>
-				))}
+			<ul className="mt-10 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+				{items.map((item) => {
+					const src = caseStudyImage(item);
+					return (
+						<li key={item.id}>
+							<Link
+								href={item.slug ? `/portfolio/${item.slug}` : "/portfolio"}
+								className="group flex h-full flex-col rounded-lg bg-tile p-2 transition-colors duration-200 hover:bg-tile-hover"
+							>
+								<div className="relative aspect-[16/10] overflow-hidden rounded-md bg-ground">
+									{src && (
+										<Image src={src} alt="" fill sizes="(max-width: 640px) 100vw, 360px" quality={70} className="object-cover" />
+									)}
+								</div>
+								<h3 className="px-3 pb-3 pt-4 text-[15px] leading-snug text-ink">{item.title}</h3>
+							</Link>
+						</li>
+					);
+				})}
 			</ul>
-		</Reveal>
+		</section>
 	);
 }
 
-// ─── Writing: ruled list ─────────────────────────────────────────────────
+// ─── Writing: one tile, ruled rows ───────────────────────────────────────
 
 export function WritingRows({ items }: { items: PostItem[] }) {
 	if (items.length === 0) return null;
 	return (
-		<Reveal as="section" className="pt-14 md:pt-16">
-			<div className="mb-6 flex items-baseline justify-between gap-4">
-				<h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink md:text-3xl dark:text-ink-dark">
-					Writing
-				</h2>
+		<section className="mt-28 md:mt-36" aria-labelledby="writing-heading">
+			<div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+				<div id="writing-heading">
+					<TwoLineHeading lead="Writing." follow="On brand, design and working with AI." />
+				</div>
 				<Link
 					href="/posts"
-					className="text-sm font-medium text-ink hover:text-accent dark:text-ink-dark"
+					className="inline-flex h-10 items-center self-start rounded-full bg-tile px-4 text-sm text-ink transition-colors duration-200 hover:bg-tile-hover md:self-auto"
 				>
-					All posts →
+					All posts
 				</Link>
 			</div>
-			<ul className="border-b border-line dark:border-line-dark">
-				{items.map((post) => {
+			<ul className="mt-10 rounded-lg bg-tile px-2 py-2">
+				{items.map((post, index) => {
 					const date = post.pubdate ? new Date(post.pubdate) : null;
 					return (
-						<li key={post.id} className="border-t border-line dark:border-line-dark">
+						<li key={post.id} className={index > 0 ? "border-t border-line" : ""}>
 							<Link
 								href={post.slug ? `/posts/${post.slug}` : "/posts"}
-								className="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+								className="flex flex-col gap-1 rounded-md px-5 py-5 transition-colors duration-200 hover:bg-tile-hover sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
 							>
-								<span className="text-[17px] font-medium text-ink transition-colors duration-200 group-hover:text-muted dark:text-ink-dark dark:group-hover:text-muted-dark">
-									{post.title ?? "Untitled"}
-								</span>
+								<span className="text-[17px] text-ink">{post.title ?? "Untitled"}</span>
 								{date && (
-									<time
-										dateTime={date.toISOString().slice(0, 10)}
-										className="shrink-0 font-mono text-xs text-muted dark:text-muted-dark"
-									>
-										{date.toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+									<time dateTime={date.toISOString().slice(0, 10)} className="shrink-0 text-sm text-muted">
+										{date.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
 									</time>
 								)}
 							</Link>
@@ -305,6 +292,6 @@ export function WritingRows({ items }: { items: PostItem[] }) {
 					);
 				})}
 			</ul>
-		</Reveal>
+		</section>
 	);
 }

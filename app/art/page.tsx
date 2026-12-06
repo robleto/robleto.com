@@ -72,7 +72,7 @@ export default async function ArtPage() {
 			{collections.map((collection, index) => {
 				const items = pickRowItems(loaded[index]);
 				return (
-					<section key={collection.title} aria-label={collection.title} className="mb-14">
+					<section key={collection.title} aria-label={collection.title} className="mb-24">
 						<GroupTitle
 							title={collection.title}
 							subtitle={collection.description}
@@ -82,14 +82,14 @@ export default async function ArtPage() {
 						{items.length > 0 ? (
 							<ArtCardRow items={items} folder={collection.folder} />
 						) : (
-							<p className="text-sm text-muted dark:text-muted-dark">Coming soon.</p>
+							<p className="rounded-lg bg-tile px-6 py-10 text-center text-[15px] text-muted">New pieces are on the way.</p>
 						)}
 						<p className="mt-5 text-sm">
 							<Link
 								href={collection.href}
-								className="font-medium text-ink transition-colors duration-200 hover:text-accent dark:text-ink-dark"
+								className="inline-flex h-10 items-center rounded-full bg-tile px-4 text-ink transition-colors duration-200 hover:bg-tile-hover"
 							>
-								See all {collection.title} &rarr;
+								See all {collection.title}
 							</Link>
 						</p>
 					</section>

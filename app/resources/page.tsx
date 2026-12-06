@@ -40,7 +40,7 @@ export default async function ResourcesPage() {
 		<div>
 			<PageHeader
 				title="Resources"
-				crumbs={[{ label: "Projects", href: "/projects" }, { label: "Resources" }]}
+				section="projects"
 				pageContent={pageContent}
 			/>
 
@@ -53,9 +53,9 @@ export default async function ResourcesPage() {
 					<div key={section}>
 						<GroupTitle variant="left" as="h2" title={section} />
 						{sectionItems.length === 0 ? (
-							<p className="text-base text-muted dark:text-muted-dark">Coming soon.</p>
+							<p className="rounded-lg bg-tile px-6 py-10 text-center text-[15px] text-muted">Resources for this tool are on the way.</p>
 						) : (
-							<ul className="divide-y divide-line border-y border-line dark:divide-line-dark dark:border-line-dark">
+							<ul className="divide-y divide-line rounded-lg bg-tile px-6">
 								{sectionItems.map((item) => (
 									<li key={item.id} className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 py-5">
 										<div className="min-w-0 md:max-w-[60ch]">
@@ -63,12 +63,12 @@ export default async function ResourcesPage() {
 												href={item.url}
 												target="_blank"
 												rel="noopener noreferrer"
-												className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink dark:text-ink-dark"
+												className="text-[17px] text-ink underline decoration-ink/20 underline-offset-4 transition-colors hover:decoration-ink"
 											>
 												{item.title}
 											</a>
 											{item.description && (
-												<p className="mt-1 text-base leading-relaxed text-muted dark:text-muted-dark">
+												<p className="mt-1.5 text-[15px] leading-relaxed text-muted">
 													{item.description}
 												</p>
 											)}
@@ -77,7 +77,7 @@ export default async function ResourcesPage() {
 											<img
 												src={getImageSrc(item)!}
 												alt=""
-												className="order-first md:order-none shrink-0 w-full h-40 md:w-36 md:h-24 md:ml-auto object-cover rounded-md border border-line dark:border-line-dark"
+												className="order-first md:order-none shrink-0 w-full h-40 md:w-36 md:h-24 md:ml-auto object-cover rounded-md"
 											/>
 										)}
 									</li>
