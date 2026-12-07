@@ -1,38 +1,74 @@
-import React from 'react';
-import SocialLinks from '../../views/common/SocialLinks'
-import { FaEnvelope } from "react-icons/fa";
+import React from "react";
+import Link from "next/link";
+import { socialLinks } from "../../views/common/SocialLinks";
+import { MetalMonogram } from "../../brand/Metal";
+
+const FOOTER_NAV = [
+	{ label: "Portfolio", href: "/portfolio" },
+	{ label: "Projects", href: "/projects" },
+	{ label: "Writing", href: "/posts" },
+	{ label: "About", href: "/about" },
+];
 
 const Footer: React.FC = () => {
-  return (
-		<footer className="mt-16 bg-gray-600 text-white py-8 flex flex-col">
-			<div className="flex-grow w-full max-w-screen-xl mx-auto pr-4 pl-24 sm:pr-6 sm:pl-28 md:pr-[5%] md:pl-56 lg:pl-60 transition-all duration-300 text-center items-center ">
-				<h2 className="text-lg tracking-[.25em] uppercase font-semibold  mb-2">
-					Let's Connect
+	const social = socialLinks.filter((link) => !link.hiddenByDefault);
+
+	return (
+		<footer className="mt-32">
+			<div className="mx-auto flex max-w-site flex-col items-center px-5 pb-24 text-center md:px-8">
+				<MetalMonogram size={56} />
+				<h2 className="mt-8 text-[32px] font-normal leading-[1.12] tracking-[-0.02em] text-ink">
+					Have a brand that needs to scale?
+					<br />
+					<span className="text-muted">Let&rsquo;s talk.</span>
 				</h2>
-				<p className="mb-0">
-					Feel free to reach out for collaborating or just to say
-					hello.
-				</p>
-				<p className="mb-8">
+				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<a
 						href="mailto:hello@robleto.com"
-						className="mt-2 z-50 inline-block border border-gray-100 text-gray-100 rounded-full px-6 py-2 transition-colors duration-300 self-start hover:bg-gray-700 hover:text-white hover:border-white"
+						className="inline-flex h-11 items-center rounded-full bg-pill px-5 text-[15px] font-medium text-pill-ink transition-opacity duration-200 hover:opacity-85"
 					>
-						<FaEnvelope className="inline-block mr-2" />
-						hello@robleto.com
+						Email hello@robleto.com
 					</a>
-				</p>
-
-				<SocialLinks center />
-				<div className="mt-8 text-xs opacity-40">
-					<p>
-						&copy; {new Date().getFullYear()} Greg Robleto
-						Robleto.com All rights reserved.
-					</p>
+					<a
+						href="/portfolio/resume-greg-robleto.pdf"
+						className="inline-flex h-11 items-center rounded-full bg-tile px-5 text-[15px] font-medium text-ink transition-colors duration-200 hover:bg-tile-hover"
+					>
+						Download résumé
+					</a>
 				</div>
 			</div>
+
+			<div className="mx-auto flex max-w-site flex-col gap-5 px-5 pb-10 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-8">
+				<span>&copy; {new Date().getFullYear()} Greg Robleto</span>
+				<nav aria-label="Footer">
+					<ul className="flex flex-wrap gap-6">
+						{FOOTER_NAV.map((item) => (
+							<li key={item.href}>
+								<Link href={item.href} className="transition-colors duration-200 hover:text-ink">
+									{item.label}
+								</Link>
+							</li>
+						))}
+					</ul>
+				</nav>
+				<ul className="flex flex-wrap gap-4 text-base" aria-label="Social">
+					{social.map((link) => (
+						<li key={link.name}>
+							<a
+								href={link.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={link.name}
+								className="flex h-6 items-center transition-colors duration-200 hover:text-ink"
+							>
+								{link.icon}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
 		</footer>
-  );
+	);
 };
 
 export default Footer;

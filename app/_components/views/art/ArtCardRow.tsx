@@ -20,7 +20,7 @@ type ArtCardRowProps = {
 // Horizontal-scroll row of artwork, same scroll behaviour as the home page builds.
 const ArtCardRow: React.FC<ArtCardRowProps> = ({ items, folder = "" }) => (
 	<div className="overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-		<div className="flex gap-4 snap-x snap-mandatory">
+		<div className="flex gap-2 snap-x snap-mandatory">
 			{items.map((item) => {
 				const ext = item.animated ? "gif" : "png";
 				const local = item.slug
@@ -31,8 +31,8 @@ const ArtCardRow: React.FC<ArtCardRowProps> = ({ items, folder = "" }) => (
 				const isExternal = /^https?:\/\//i.test(href);
 
 				const card = (
-					<article className="rounded-xl overflow-hidden bg-white dark:bg-gray-800 shadow-lg border border-gray-100 dark:border-gray-700">
-						<div className="relative aspect-[4/3] w-full bg-gray-200 dark:bg-gray-700">
+					<article className="rounded-lg bg-tile p-2 transition-colors duration-200 group-hover:bg-tile-hover">
+						<div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-ground">
 							{src && (
 								<Image
 									src={src}
@@ -45,8 +45,8 @@ const ArtCardRow: React.FC<ArtCardRowProps> = ({ items, folder = "" }) => (
 								/>
 							)}
 						</div>
-						<div className="p-3">
-							<h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 line-clamp-2">
+						<div className="px-2 pb-2 pt-3">
+							<h3 className="line-clamp-2 text-[15px] text-ink">
 								{item.title || "Untitled"}
 							</h3>
 						</div>

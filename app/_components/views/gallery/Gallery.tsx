@@ -16,10 +16,7 @@ interface EnhancedGalleryProps<T = BaseItem> extends GalleryProps<T> {
 }
 
 const EmptyState: React.FC<{message: string}> = ({ message }) => (
-	<div className="text-center py-12">
-		<div className="text-4xl mb-4">📭</div>
-		<p className="text-gray-500 dark:text-gray-400">{message}</p>
-	</div>
+	<p className="py-12 text-center text-muted dark:text-muted-dark">{message}</p>
 );
 
 const Gallery = <T extends BaseItem = BaseItem>({
@@ -63,12 +60,9 @@ const Gallery = <T extends BaseItem = BaseItem>({
 
 	if (error) {
 		return (
-			<div className="text-center py-12">
-				<div className="text-4xl mb-4">⚠️</div>
-				<p className="text-red-500 dark:text-red-400">
-					Error loading content: {error.message}
-				</p>
-			</div>
+			<p className="py-12 text-center text-muted dark:text-muted-dark">
+				Couldn&rsquo;t load this content: {error.message}
+			</p>
 		);
 	}
 
@@ -81,9 +75,9 @@ const Gallery = <T extends BaseItem = BaseItem>({
 	}
 
 	return (
-		<div className="container mx-auto">
+		<div>
 			<div
-				className={`grid ${gridCols} ${smGridCols} ${mdGridCols} ${lgGridCols} gap-6`}
+				className={`grid ${gridCols} ${smGridCols} ${mdGridCols} ${lgGridCols} gap-2`}
 			>
 				{processedItems.map((item: T, index: number) => (
 					<div
