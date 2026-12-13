@@ -4,6 +4,7 @@
 	"private": true,
 	"scripts": {
 		"dev": "next dev",
+		"prebuild": "npm run download:posts-images || echo '[posts-images] download step failed; continuing build'",
 		"start": "next start",
 		"build": "NODE_OPTIONS='--no-deprecation' next build",
 		"lint": "next lint",
