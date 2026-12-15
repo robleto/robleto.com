@@ -38,7 +38,11 @@ export default async function ResourcesPage() {
 
 	return (
 		<div>
-			<PageHeader title="Resources" icon="resources" pageContent={pageContent} />
+			<PageHeader
+				title="Resources"
+				section="projects"
+				pageContent={pageContent}
+			/>
 
 			{sections.map((section) => {
 				const sectionItems = items
@@ -49,9 +53,9 @@ export default async function ResourcesPage() {
 					<div key={section}>
 						<GroupTitle variant="left" as="h2" title={section} />
 						{sectionItems.length === 0 ? (
-							<p className="text-base text-gray-700 dark:text-gray-300">Coming soon.</p>
+							<p className="rounded-lg bg-tile px-6 py-10 text-center text-[15px] text-muted">Resources for this tool are on the way.</p>
 						) : (
-							<ul className="divide-y divide-gray-200 dark:divide-gray-700">
+							<ul className="divide-y divide-line rounded-lg bg-tile px-6">
 								{sectionItems.map((item) => (
 									<li key={item.id} className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 py-5">
 										<div className="min-w-0 md:max-w-[60ch]">
@@ -59,12 +63,12 @@ export default async function ResourcesPage() {
 												href={item.url}
 												target="_blank"
 												rel="noopener noreferrer"
-												className="font-semibold text-link dark:text-lightlink hover:underline underline-offset-4"
+												className="text-[17px] text-ink underline decoration-ink/20 underline-offset-4 transition-colors hover:decoration-ink"
 											>
 												{item.title}
 											</a>
 											{item.description && (
-												<p className="mt-1 text-base leading-relaxed text-gray-700 dark:text-gray-300">
+												<p className="mt-1.5 text-[15px] leading-relaxed text-muted">
 													{item.description}
 												</p>
 											)}

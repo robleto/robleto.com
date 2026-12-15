@@ -11,8 +11,20 @@ const config: Config = {
 	theme: {
 		extend: {
 			colors: {
-				background: "#F5F7FB", // Light mode background
-				foreground: "#2d333b", // Dark mode background
+				// ─── Site palette: cool grey on grey ───────────────────────
+				// Values live in globals.css as CSS variables so light and dark
+				// switch in one place. ground = page, tile = raised surface,
+				// ink = primary text, muted = second-line / secondary text.
+				background: "rgb(var(--ground) / <alpha-value>)",
+				foreground: "rgb(var(--ground) / <alpha-value>)",
+				ground: { DEFAULT: "rgb(var(--ground) / <alpha-value>)", dark: "rgb(var(--ground) / <alpha-value>)" },
+				tile: { DEFAULT: "rgb(var(--tile) / <alpha-value>)", hover: "rgb(var(--tile-hover) / <alpha-value>)" },
+				surface: { DEFAULT: "rgb(var(--tile) / <alpha-value>)", dark: "rgb(var(--tile) / <alpha-value>)" },
+				ink: { DEFAULT: "rgb(var(--ink) / <alpha-value>)", dark: "rgb(var(--ink) / <alpha-value>)" },
+				muted: { DEFAULT: "rgb(var(--muted) / <alpha-value>)", dark: "rgb(var(--muted) / <alpha-value>)" },
+				line: { DEFAULT: "var(--line)", dark: "var(--line)" },
+				// Inverse pill: the one primary action per view
+				pill: { DEFAULT: "rgb(var(--pill) / <alpha-value>)", ink: "rgb(var(--pill-ink) / <alpha-value>)" },
 				link: "#2B6CB0", // Blue
 				lightlink: "#3182CE", // Light blue
 
@@ -51,7 +63,7 @@ const config: Config = {
 				lemongrass: "#84CC16", // Lemongrass Green
 			},
 			fontFamily: {
-				sans: ["var(--font-nunito-sans)", "sans-serif"],
+				sans: ["var(--font-inter)", "system-ui", "sans-serif"],
 				nunito: ["var(--font-nunito-sans)", "sans-serif"],
 				oswald: ["var(--font-oswald)", "sans-serif"],
 				bodoni: ["var(--font-bodoni)", "serif"],
@@ -65,6 +77,9 @@ const config: Config = {
 					"Georgia",
 					"serif",
 				],
+			},
+			maxWidth: {
+				site: "1120px",
 			},
 			transitionTimingFunction: {
 				// Site-wide motion easing — ease-out-quart. Used on every

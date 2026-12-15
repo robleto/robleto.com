@@ -5,7 +5,7 @@ import Link from "next/link";
 // Horizontal-scroll row of project cards (Featured Apps, Featured Sites)
 const ProjectCardRow = ({ items }: { items: any[] }) => (
 	<div className="overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-		<div className="flex gap-4 snap-x snap-mandatory">
+		<div className="flex gap-2 snap-x snap-mandatory">
 			{items.map((item: any) => {
 				// No URL: render the card unlinked (there is no /projects/[slug] route)
 				let href = item.url && item.url !== "#" ? item.url : "";
@@ -20,8 +20,8 @@ const ProjectCardRow = ({ items }: { items: any[] }) => (
 				const isExternal = /^https?:\/\//i.test(href);
 
 				const card = (
-					<article className="motion-card h-[18.5rem] rounded-xl overflow-hidden bg-white dark:bg-gray-800 shadow-lg group-hover:shadow-xl border border-gray-100 dark:border-gray-700">
-						<div className="h-32 w-full bg-gray-200 dark:bg-gray-700 overflow-hidden relative">
+					<article className="flex h-[19rem] flex-col rounded-lg bg-tile p-2 transition-colors duration-200 group-hover:bg-tile-hover">
+						<div className="relative h-32 w-full shrink-0 overflow-hidden rounded-md bg-ground">
 							{imageSrc ? (
 								<Image
 									src={imageSrc}
@@ -30,17 +30,17 @@ const ProjectCardRow = ({ items }: { items: any[] }) => (
 									sizes="(max-width: 640px) 240px, 256px"
 									quality={60}
 									loading="lazy"
-									className="motion-card-media object-cover"
+									className="object-cover"
 								/>
 							) : (
 								<div className="h-full w-full" />
 							)}
 						</div>
-						<div className="h-[10.5rem] p-3.5 flex flex-col">
-							<h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 line-clamp-2 min-h-[2.5rem]">
+						<div className="flex flex-1 flex-col px-2 pb-2 pt-3.5">
+							<h3 className="line-clamp-2 text-[15px] leading-snug text-ink">
 								{item.title || "Untitled"}
 							</h3>
-							<p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400 line-clamp-5 min-h-[5rem]">
+							<p className="mt-1.5 line-clamp-5 text-sm leading-relaxed text-muted">
 								{item.description || ""}
 							</p>
 						</div>

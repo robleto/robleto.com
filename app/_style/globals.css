@@ -3,11 +3,40 @@
 @tailwind base;
 
 /* globals.css */
-body {
-  background-color: theme("colors.background");
+/* ─── Palette: cool grey on grey ───────────────────────────────────────────
+   Channels (R G B) so Tailwind opacity modifiers work: bg-tile/60 etc. */
+:root {
+  --ground: 217 221 225;     /* #D9DDE1 page */
+  --tile: 233 236 239;       /* #E9ECEF raised surface */
+  --tile-hover: 225 229 233;
+  --ink: 14 15 16;           /* #0E0F10 */
+  --muted: 90 95 100;        /* #5A5F64 — 4.8:1 on ground */
+  --line: rgba(14, 15, 16, 0.08);
+  --pill: 14 15 16;          /* primary pill: dark on light */
+  --pill-ink: 255 255 255;
+  color-scheme: light;
 }
-.dark body {
-  background-color: theme("colors.foreground");
+.dark {
+  --ground: 36 38 40;        /* #242628 */
+  --tile: 43 45 48;          /* #2B2D30 ≈ white 3% over ground */
+  --tile-hover: 50 52 56;
+  --ink: 255 255 255;
+  --muted: 150 151 154;      /* #96979A — 5.1:1 on ground */
+  --line: rgba(255, 255, 255, 0.08);
+  --pill: 255 255 255;       /* primary pill: white on dark */
+  --pill-ink: 13 13 13;
+  color-scheme: dark;
+}
+body {
+  background-color: rgb(var(--ground));
+  font-optical-sizing: auto;
+}
+::selection {
+  background: rgb(var(--ink) / 0.14);
+}
+:focus-visible {
+  outline: 2px solid rgb(var(--ink) / 0.7);
+  outline-offset: 2px;
 }
 
 @tailwind components;
@@ -133,16 +162,36 @@ body {
   }
 }
 
-/* Main column reclaims the sidebar's space when the nav is collapsed.
-   SideNav sets html[data-nav]; gaps match the expanded layout
-   (nav 4rem + 2rem at md, + 3rem at lg). Mobile is always collapsed. */
-@media (min-width: 768px) {
-	html[data-nav="collapsed"] .site-main {
-		padding-left: 6rem;
-	}
+
+/* Anchor jumps land below the sticky top nav (64px bar + breathing room) */
+html {
+  scroll-padding-top: 5rem;
 }
-@media (min-width: 1024px) {
-	html[data-nav="collapsed"] .site-main {
-		padding-left: 7rem;
-	}
+
+/* ─── Brushed metal ─────────────────────────────────────────────────────────
+   The site's one ornament: the monogram coin in the hero and the line icons
+   on skill tiles share this finish. Icons pick it up through the SVG
+   gradient defined once in <MetalDefs />. */
+.metal-coin {
+  background:
+    radial-gradient(120% 90% at 30% 18%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 42%),
+    conic-gradient(from 200deg at 50% 50%, #8d9196, #f4f5f6, #a7abb0, #e9ebed, #7d8186, #d5d8db, #8d9196);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.9),
+    inset 0 -2px 4px rgba(0,0,0,.28),
+    0 10px 24px -8px rgba(0,0,0,.45),
+    0 2px 4px rgba(0,0,0,.18);
+}
+.metal-engrave {
+  background: linear-gradient(160deg, #3a3d41 0%, #6d7176 55%, #2e3034 100%);
+  -webkit-mask: url("/_brand/gr-logo.svg") center / contain no-repeat;
+  mask: url("/_brand/gr-logo.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,.55));
+}
+.metal-icon svg,
+.metal-icon svg * {
+  stroke: url(#metal-stroke);
+}
+.metal-icon svg {
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.28)) drop-shadow(0 1px 0 rgba(255,255,255,.35));
 }
